@@ -1,6 +1,7 @@
 # 不要按下按钮 · Don't Press The Button
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm--Noncommercial--1.0.0-blue)](./LICENSE)
+[![Assets: CC BY-NC-SA 4.0](https://img.shields.io/badge/Assets-CC%20BY--NC--SA--4.0-lightgrey)](./LICENSE-ASSETS.md)
 
 > 一个按钮，和按下它之后的……后果。
 
@@ -34,7 +35,8 @@
 │       ├── consequences.js    # 后果事件池：随机挑选“后果”
 │       └── scoreboard.js      # 计分板：记录玩家死亡次数
 ├── package.json
-├── LICENSE
+├── LICENSE                # 代码许可（PolyForm Noncommercial 1.0.0）
+├── LICENSE-ASSETS.md      # 资产许可（CC BY-NC-SA 4.0）
 └── README.md
 ```
 
@@ -65,7 +67,15 @@
 
 ## 许可证
 
-本仓库代码采用 [PolyForm Noncommercial License 1.0.0](./LICENSE) 授权：
+本仓库按内容类型分层授权：
 
-- 任何**非商业目的**（个人学习与娱乐、爱好项目、教育 / 公益 / 公共研究等组织用途）均可自由使用、修改和分发；
-- **商业使用需另行获得授权**。
+| 内容 | 许可证 |
+| --- | --- |
+| Add-on 逻辑 / 代码（`behavior_packs/dtpb/scripts/` 等） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
+| 地图、纹理、模型等创作性资产 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · 详见 [LICENSE-ASSETS.md](./LICENSE-ASSETS.md) |
+
+两者均允许任何**非商业目的**的使用、修改与分发（须遵守各许可证的署名、相同方式共享等条款）；**商业使用需另行获得授权**。
+
+**Minecraft 原生资产与商标（native assets / trademarks）**：不在上述任何许可之列，所有权利归 Mojang / Microsoft 所有。
+
+> **注意**：一切使用均须同时遵守 [Minecraft EULA](https://www.minecraft.net/eula)。EULA 禁止对 Minecraft 衍生作品进行商业性利用（commercial exploitation of Minecraft derivative works is prohibited by the EULA）。
