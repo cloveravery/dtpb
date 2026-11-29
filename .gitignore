@@ -1,0 +1,16 @@
+# Node
+node_modules/
+
+# 构建与打包产物
+dist/
+build/
+*.mcpack
+*.mcaddon
+
+# 日志
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/

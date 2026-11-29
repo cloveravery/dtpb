@@ -1,0 +1,71 @@
+# 不要按下按钮 · Don't Press The Button
+
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm--Noncommercial--1.0.0-blue)](./LICENSE)
+
+> 一个按钮，和按下它之后的……后果。
+
+《不要按下按钮》是我的**第一个**使用 **JavaScript 脚本 API** 开发的 Minecraft（基岩版）小游戏，未来可能上架网易。
+
+灵感来源于 Roblox 小游戏《Don't Press The Button 4》。
+
+## 玩法
+
+游戏里只有三样东西：
+
+- **一个按钮**（是的，就是个按钮）
+- 按下之后的……**后果**（多种，随机）
+- **计分板**：玩家死亡了多少次
+
+按钮就在那里，明摆着告诉你不要按。问题是——你忍得住吗？
+
+## 为什么做这个
+
+想正式实践一下用 **JavaScript 代替命令** 来写我的世界小游戏：用 JavaScript 写一个小游戏，而不是堆命令方块和记分板命令。
+
+## 项目结构
+
+```text
+.
+├── behavior_packs/dtpb/       # 行为包（游戏核心）
+│   ├── manifest.json          # 包清单（Script API 模块定义）
+│   └── scripts/
+│       ├── main.js            # 入口：装配各模块
+│       ├── button.js          # 按钮：监听那个“不该按”的按钮
+│       ├── consequences.js    # 后果事件池：随机挑选“后果”
+│       └── scoreboard.js      # 计分板：记录玩家死亡次数
+├── package.json
+├── LICENSE
+└── README.md
+```
+
+> 当前仓库为**项目骨架**：结构已就位，具体玩法逻辑按下方进度逐步实现。
+
+## 本地运行（开发）
+
+1. 将 `behavior_packs/dtpb` 文件夹复制（或符号链接）到基岩版开发行为包目录 `development_behavior_packs`：
+   - Windows：`%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\development_behavior_packs\`
+   - Android：`Android/data/com.mojang.minecraftpe/files/games/com.mojang/development_behavior_packs/`
+2. 创建（或打开）一个世界，启用行为包 **不要按下按钮 (DTPB)**。
+3. 目前是纯骨架：进入世界后内容日志会输出一条 `[DTPB]` 加载信息，玩法还在路上。
+
+## 进度
+
+- [x] 想法
+- [ ] 基础开发环境构建
+- [ ] 按钮
+- [ ] 计分板
+- [ ] 后果事件池
+- [ ] 发布
+
+## 相关链接
+
+- 项目主页：<https://project.cloveravery.com/dtpb>
+- 说明文档（玩法说明与开发笔记）：<https://docs.cloveravery.com/dtpb>
+- 主站：<https://cloveravery.com> · 博客：<https://blog.cloveravery.com>
+
+## 许可证
+
+本仓库代码采用 [PolyForm Noncommercial License 1.0.0](./LICENSE) 授权：
+
+- 任何**非商业目的**（个人学习与娱乐、爱好项目、教育 / 公益 / 公共研究等组织用途）均可自由使用、修改和分发；
+- **商业使用需另行获得授权**。
