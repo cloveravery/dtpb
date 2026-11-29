@@ -1,0 +1,52 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:block": {
+    "description": {
+      "identifier": "dtpb:button",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "dtpb:pressed": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.dtpb_button",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "dtpb_button",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [-6, 0, -6],
+        "size": [12, 16, 12]
+      },
+      "minecraft:selection_box": {
+        "origin": [-6, 0, -6],
+        "size": [12, 16, 12]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 30
+      },
+      "minecraft:custom_components": ["dtpb:button"]
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('dtpb:pressed') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dtpb_button_pressed",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -19,6 +19,12 @@
 
 按钮就在那里，明摆着告诉你不要按。问题是——你忍得住吗？
 
+## 按钮的实现方式
+
+- **方块**：`dtpb:button`（BP `blocks/button.json`）。外观 24px 高（1.5 格）——4px 底座 + 16px 灰色柱体 + 4px 按钮帽；碰撞 / 选区箱只有 16px（引擎上限即 16px，“只有柱体”，按钮帽不参与碰撞）。
+- **按下变绿**：`dtpb:pressed` 方块状态 + `permutations` 切换 `material_instances` 贴图（红帽 → 绿帽）。方块变色用的是 permutations / material_instances，与 animations、animation_controllers（实体侧机制）以及 aim_assist（1.21.50+ 的手柄瞄准辅助）无关。
+- **JS 捕捉**：方块 JSON 声明 `minecraft:custom_components`（V1），脚本在 `system.beforeEvents.startup` 注册 `dtpb:button` 组件的 `onPlayerInteract`——玩家右键时切换状态、播报，并调用后果事件池。
+
 ## 为什么做这个
 
 想正式实践一下用 **JavaScript 代替命令** 来写我的世界小游戏：用 JavaScript 写一个小游戏，而不是堆命令方块和记分板命令。
@@ -27,25 +33,31 @@
 
 ```text
 .
-├── behavior_packs/dtpb/       # 行为包（游戏核心）
-│   ├── manifest.json          # 包清单（data + script 模块 + 资源包依赖）
-│   ├── blocks/                # 自定义方块（按钮本体，待添加）
-│   ├── entities/              # 实体（后果事件用生物等，待添加）
-│   ├── functions/             # mcfunction（待添加）
-│   ├── loot_tables/           # 战利品表（待添加）
-│   ├── structures/            # 结构文件（待添加）
+├── behavior_packs/dtpb/          # 行为包（游戏核心）
+│   ├── manifest.json             # 包清单（data + script 模块 + 资源包依赖）
+│   ├── blocks/
+│   │   └── button.json           # 按钮方块：外观 / 碰撞 / pressed 状态与绿色变体
+│   ├── entities/                 # 实体（后果事件用生物等，待添加）
+│   ├── functions/                # mcfunction（待添加）
+│   ├── loot_tables/              # 战利品表（待添加）
+│   ├── structures/               # 结构文件（待添加）
 │   └── scripts/
-│       ├── main.js            # 入口：装配各模块
-│       ├── button.js          # 按钮：监听那个“不该按”的按钮
-│       ├── consequences.js    # 后果事件池：随机挑选“后果”
-│       └── scoreboard.js      # 计分板：记录玩家死亡次数
-├── resource_packs/dtpb/       # 资源包（外观 / 音效 / 界面 / 本地化）
-│   ├── manifest.json          # 包清单（resources 模块）
-│   ├── texts/                 # 多语言文本（zh_CN / en_US）
-│   ├── textures/              # 纹理（待添加）
-│   ├── models/                # 几何模型（待添加）
-│   ├── sounds/                # 音效（待添加）
-│   └── ui/                    # 自定义界面（待添加）
+│       ├── main.js               # 入口：装配各模块
+│       ├── button.js             # 按钮：custom component 捕捉按下事件
+│       ├── consequences.js       # 后果事件池：随机挑选“后果”
+│       └── scoreboard.js         # 计分板：记录玩家死亡次数
+├── resource_packs/dtpb/          # 资源包（外观 / 音效 / 界面 / 本地化）
+│   ├── manifest.json             # 包清单（resources 模块）
+│   ├── models/blocks/
+│   │   └── button.geo.json       # 按钮几何模型（24px 高）
+│   ├── textures/
+│   │   ├── terrain_texture.json  # 贴图注册（短名 → 路径）
+│   │   └── blocks/
+│   │       ├── dtpb_button.png           # 未按下：灰柱 + 红帽
+│   │       └── dtpb_button_pressed.png   # 按下后：灰柱 + 绿帽
+│   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
+│   ├── sounds/                   # 音效（待添加）
+│   └── ui/                       # 自定义界面（待添加）
 ├── package.json
 ├── LICENSE                # 代码许可（PolyForm Noncommercial 1.0.0）
 ├── LICENSE-ASSETS.md      # 资产许可（CC BY-NC-SA 4.0）
@@ -66,7 +78,7 @@
 
 - [x] 想法
 - [ ] 基础开发环境构建
-- [ ] 按钮
+- [x] 按钮
 - [ ] 计分板
 - [ ] 后果事件池
 - [ ] 发布

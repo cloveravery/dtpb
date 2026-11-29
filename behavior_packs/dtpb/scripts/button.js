@@ -1,10 +1,48 @@
 /**
  * 按钮 —— 游戏中唯一的“道具”：一个明摆着告诉你别按的按钮。
  *
- * TODO: 监听玩家与按钮方块的交互（world.afterEvents.playerInteractWithBlock），
- *       按下时调用 consequences.triggerRandomConsequence() 随机触发一个后果。
+ * 实现方式（查证结论）：
+ * - 外观与按下变绿：BP blocks/button.json 里的方块状态 dtpb:pressed +
+ *   permutations 切换 material_instances 贴图（红帽 → 绿帽）。
+ *   （方块变色用 permutations/material_instances；animations、animation_controllers
+ *   是实体侧机制，方块不适用；aim_assist 是 1.21.50+ 的手柄瞄准辅助，与此无关。）
+ * - 按下的捕捉：minecraft:custom_components（V1）在方块 JSON 中声明 dtpb:button，
+ *   由本文件在 system.beforeEvents.startup 阶段注册的 onPlayerInteract 处理。
+ *   （server 2.x 必须用 startup 事件注册，worldInitialize 已移除。）
  */
 
+import { system } from "@minecraft/server";
+
+import { triggerRandomConsequence } from "./consequences.js";
+
+const COMPONENT_ID = "dtpb:button";
+const STATE_PRESSED = "dtpb:pressed";
+
 export function setupButton() {
-  // TODO: 注册按钮交互监听
+  system.beforeEvents.startup.subscribe((startup) => {
+    startup.blockComponentRegistry.registerCustomComponent(COMPONENT_ID, {
+      onPlayerInteract(event) {
+        const { block, player, dimension } = event;
+        if (player === undefined) return;
+
+        // 已按下（绿帽）：忽略，等待复位机制（TODO）
+        if (block.permutation.getState(STATE_PRESSED) === true) return;
+
+        // 红 → 绿：切换到 pressed 排列组合（材质换绿色贴图）
+        block.setPermutation(block.permutation.withState(STATE_PRESSED, true));
+
+        const name = player.name;
+        player.sendMessage(`§a[DTPB]§r ${name} 按下了按钮……后果即将到来！`);
+        console.warn(
+          `[DTPB] 按钮被 ${name} 按下 @ ${dimension.id} ` +
+            `${block.location.x}, ${block.location.y}, ${block.location.z}`
+        );
+
+        // TODO: 可选的自动复位（system.runTimeout 延时后 withState 回 false，模仿原版按钮弹回）
+
+        // 触发后果事件池（当前池为空，暂无后果）
+        triggerRandomConsequence(block, player);
+      },
+    });
+  });
 }
