@@ -28,12 +28,19 @@
 ```text
 .
 ├── behavior_packs/dtpb/       # 行为包（游戏核心）
-│   ├── manifest.json          # 包清单（Script API 模块定义）
+│   ├── manifest.json          # 包清单（Script API 模块 + 资源包依赖）
 │   └── scripts/
 │       ├── main.js            # 入口：装配各模块
 │       ├── button.js          # 按钮：监听那个“不该按”的按钮
 │       ├── consequences.js    # 后果事件池：随机挑选“后果”
 │       └── scoreboard.js      # 计分板：记录玩家死亡次数
+├── resource_packs/dtpb/       # 资源包（外观 / 音效 / 界面 / 本地化）
+│   ├── manifest.json          # 包清单（resources 模块）
+│   ├── texts/                 # 多语言文本（zh_CN / en_US）
+│   ├── textures/              # 纹理（待添加）
+│   ├── models/                # 几何模型（待添加）
+│   ├── sounds/                # 音效（待添加）
+│   └── ui/                    # 自定义界面（待添加）
 ├── package.json
 ├── LICENSE                # 代码许可（PolyForm Noncommercial 1.0.0）
 ├── LICENSE-ASSETS.md      # 资产许可（CC BY-NC-SA 4.0）
@@ -44,10 +51,10 @@
 
 ## 本地运行（开发）
 
-1. 将 `behavior_packs/dtpb` 文件夹复制（或符号链接）到基岩版开发行为包目录 `development_behavior_packs`：
-   - Windows：`%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\development_behavior_packs\`
-   - Android：`Android/data/com.mojang.minecraftpe/files/games/com.mojang/development_behavior_packs/`
-2. 创建（或打开）一个世界，启用行为包 **不要按下按钮 (DTPB)**。
+1. 将 `behavior_packs/dtpb` 与 `resource_packs/dtpb` 分别复制（或符号链接）到基岩版开发目录 `development_behavior_packs` 与 `development_resource_packs`（两个目录都在 `games/com.mojang/` 下：
+   - Windows：`%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\`；
+   - Android：`Android/data/com.mojang.minecraftpe/files/games/com.mojang/`）。
+2. 创建（或打开）一个世界，启用行为包 **不要按下按钮 (DTPB)**——行为包已声明对资源包的依赖，资源包会自动一并启用。
 3. 目前是纯骨架：进入世界后内容日志会输出一条 `[DTPB]` 加载信息，玩法还在路上。
 
 ## 进度
@@ -71,8 +78,8 @@
 
 | 内容 | 许可证 |
 | --- | --- |
-| Add-on 逻辑 / 代码（`behavior_packs/dtpb/scripts/` 等） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
-| 地图、纹理、模型等创作性资产 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · 详见 [LICENSE-ASSETS.md](./LICENSE-ASSETS.md) |
+| Add-on 逻辑 / 代码（`behavior_packs/dtpb/`） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
+| 地图、纹理、模型等创作性资产（`resource_packs/dtpb/` 等） | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · 详见 [LICENSE-ASSETS.md](./LICENSE-ASSETS.md) |
 
 两者均允许任何**非商业目的**的使用、修改与分发（须遵守各许可证的署名、相同方式共享等条款）；**商业使用需另行获得授权**。
 

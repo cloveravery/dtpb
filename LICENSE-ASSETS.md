@@ -13,8 +13,8 @@
 
 | 内容 | 许可证 |
 | --- | --- |
-| Add-on 逻辑 / 代码（`behavior_packs/dtpb/scripts/` 等） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
-| 地图、纹理、模型等创作性资产 | CC BY-NC-SA 4.0（本文件） |
+| Add-on 逻辑 / 代码（`behavior_packs/dtpb/`） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
+| 地图、纹理、模型等创作性资产（`resource_packs/dtpb/` 等） | CC BY-NC-SA 4.0（本文件） |
 
 **Minecraft 原生资产与商标（native assets / trademarks）**：不在上述任何许可之列，所有权利归 Mojang / Microsoft 所有。
 
