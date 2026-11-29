@@ -28,7 +28,12 @@
 ```text
 .
 ├── behavior_packs/dtpb/       # 行为包（游戏核心）
-│   ├── manifest.json          # 包清单（Script API 模块 + 资源包依赖）
+│   ├── manifest.json          # 包清单（data + script 模块 + 资源包依赖）
+│   ├── blocks/                # 自定义方块（按钮本体，待添加）
+│   ├── entities/              # 实体（后果事件用生物等，待添加）
+│   ├── functions/             # mcfunction（待添加）
+│   ├── loot_tables/           # 战利品表（待添加）
+│   ├── structures/            # 结构文件（待添加）
 │   └── scripts/
 │       ├── main.js            # 入口：装配各模块
 │       ├── button.js          # 按钮：监听那个“不该按”的按钮
