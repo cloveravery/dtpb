@@ -2,13 +2,13 @@
  * 后果事件池 —— 按钮被按下后，从池中随机挑选一个“后果”施加给玩家。
  *
  * 约定：每个后果函数签名为 (block, player) => void，
- * 并在事件真正结束时手动调用 resetButton(block) 弹回按钮（红帽复位）。
- * 延时结算用 system.runTimeout（一次性调度，非轮询）。
+ * 并在事件真正结束时手动调用 butState.resetButton(block) 弹回按钮（红帽复位）。
+ * 延时结算用 mc.system.runTimeout（一次性调度，非轮询）。
  */
 
-import { system } from "@minecraft/server";
+import * as mc from "@minecraft/server";
 
-import { resetButton } from "./buttonState.js";
+import * as butState from "./buttonState.js";
 
 /** 向按钮所在维度的所有玩家播报 */
 function broadcast(dimension, message) {
@@ -29,14 +29,14 @@ function consequenceNothingHappens(block, _player) {
 
   // t=0：无事发生（按钮播报“后果即将到来！”即事件起点）
 
-  system.runTimeout(() => {
+  mc.system.runTimeout(() => {
     // t=10s：事件结束
     broadcast(dimension, "§a无事发生，事件结束。§r");
-    resetButton(block); // 末尾手动弹回：绿帽 → 红帽，按钮可再次按下
+    butState.resetButton(block); // 末尾手动弹回：绿帽 → 红帽，按钮可再次按下
   }, 200); // 20 tick/秒 × 10 秒 = 200 刻
 }
 
-/** @type {Array<(block: import("@minecraft/server").Block, player: import("@minecraft/server").Player) => void>} */
+/** @type {Array<(block: mc.Block, player: mc.Player) => void>} */
 const consequences = [
   consequenceNothingHappens, // №001 无事发生
 ];
