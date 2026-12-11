@@ -57,7 +57,8 @@
 │   │       └── ca_dtpb_button_pressed.png   # 按下后：灰柱 + 绿帽
 │   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
 │   ├── sounds/                   # 音效（待添加）
-│   └── ui/                       # 自定义界面（待添加）
+│   └── ui/
+│       └── hud_screen.json       # HUD 覆盖：actionbar 移至屏幕左侧
 ├── package.json
 ├── LICENSE                # 代码许可（PolyForm Noncommercial 1.0.0）
 ├── LICENSE-ASSETS.md      # 资产许可（CC BY-NC-SA 4.0）
