@@ -9,14 +9,16 @@
  * - 按下的捕捉：minecraft:custom_components（V1）在方块 JSON 中声明 ca_dtpb:button，
  *   由本文件在 system.beforeEvents.startup 阶段注册的 onPlayerInteract 处理。
  *   （server 2.x 必须用 startup 事件注册，worldInitialize 已移除。）
+ * - 弹回（绿帽复位红帽）：不在本模块定时自动复位，而是由各后果函数在
+ *   事件结束时手动调用 buttonState.js 的 resetButton(block)。
  */
 
 import { system } from "@minecraft/server";
 
 import { triggerRandomConsequence } from "./consequences.js";
+import { STATE_PRESSED } from "./buttonState.js";
 
 const COMPONENT_ID = "ca_dtpb:button";
-const STATE_PRESSED = "ca_dtpb:pressed";
 
 export function setupButton() {
   system.beforeEvents.startup.subscribe((startup) => {
@@ -25,7 +27,7 @@ export function setupButton() {
         const { block, player, dimension } = event;
         if (player === undefined) return;
 
-        // 已按下（绿帽）：忽略，等待复位机制（TODO）
+        // 已按下（绿帽）：事件进行中，等后果函数结束时弹回
         if (block.permutation.getState(STATE_PRESSED) === true) return;
 
         // 红 → 绿：切换到 pressed 排列组合（材质换绿色贴图）
@@ -38,9 +40,7 @@ export function setupButton() {
             `${block.location.x}, ${block.location.y}, ${block.location.z}`
         );
 
-        // TODO: 可选的自动复位（system.runTimeout 延时后 withState 回 false，模仿原版按钮弹回）
-
-        // 触发后果事件池（当前池为空，暂无后果）
+        // 触发后果事件池
         triggerRandomConsequence(block, player);
       },
     });
