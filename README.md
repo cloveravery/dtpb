@@ -21,9 +21,9 @@
 
 ## 按钮的实现方式
 
-- **方块**：`dtpb:button`（BP `blocks/button.json`）。外观 24px 高（1.5 格）——4px 底座 + 16px 灰色柱体 + 4px 按钮帽；碰撞 / 选区箱只有 16px（引擎上限即 16px，“只有柱体”，按钮帽不参与碰撞）。
-- **按下变绿**：`dtpb:pressed` 方块状态 + `permutations` 切换 `material_instances` 贴图（红帽 → 绿帽）。方块变色用的是 permutations / material_instances，与 animations、animation_controllers（实体侧机制）以及 aim_assist（1.21.50+ 的手柄瞄准辅助）无关。
-- **JS 捕捉**：方块 JSON 声明 `minecraft:custom_components`（V1），脚本在 `system.beforeEvents.startup` 注册 `dtpb:button` 组件的 `onPlayerInteract`——玩家右键时切换状态、播报，并调用后果事件池。
+- **方块**：`ca_dtpb:button`（BP `blocks/button.json`）。外观 24px 高（1.5 格）——4px 底座 + 16px 灰色柱体 + 4px 按钮帽；碰撞 / 选区箱只有 16px（引擎上限即 16px，“只有柱体”，按钮帽不参与碰撞）。
+- **按下变绿**：`ca_dtpb:pressed` 方块状态 + `permutations` 切换 `material_instances` 贴图（红帽 → 绿帽）。方块变色用的是 permutations / material_instances，与 animations、animation_controllers（实体侧机制）以及 aim_assist（1.21.50+ 的手柄瞄准辅助）无关。
+- **JS 捕捉**：方块 JSON 声明 `minecraft:custom_components`（V1），脚本在 `system.beforeEvents.startup` 注册 `ca_dtpb:button` 组件的 `onPlayerInteract`——玩家右键时切换状态、播报，并调用后果事件池。
 
 ## 为什么做这个
 
@@ -33,7 +33,7 @@
 
 ```text
 .
-├── behavior_packs/dtpb/          # 行为包（游戏核心）
+├── behavior_packs/ca_dtpb/          # 行为包（游戏核心）
 │   ├── manifest.json             # 包清单（data + script 模块 + 资源包依赖）
 │   ├── blocks/
 │   │   └── button.json           # 按钮方块：外观 / 碰撞 / pressed 状态与绿色变体
@@ -46,15 +46,15 @@
 │       ├── button.js             # 按钮：custom component 捕捉按下事件
 │       ├── consequences.js       # 后果事件池：随机挑选“后果”
 │       └── scoreboard.js         # 计分板：记录玩家死亡次数
-├── resource_packs/dtpb/          # 资源包（外观 / 音效 / 界面 / 本地化）
+├── resource_packs/ca_dtpb/          # 资源包（外观 / 音效 / 界面 / 本地化）
 │   ├── manifest.json             # 包清单（resources 模块）
 │   ├── models/blocks/
 │   │   └── button.geo.json       # 按钮几何模型（24px 高）
 │   ├── textures/
 │   │   ├── terrain_texture.json  # 贴图注册（短名 → 路径）
 │   │   └── blocks/
-│   │       ├── dtpb_button.png           # 未按下：灰柱 + 红帽
-│   │       └── dtpb_button_pressed.png   # 按下后：灰柱 + 绿帽
+│   │       ├── ca_dtpb_button.png           # 未按下：灰柱 + 红帽
+│   │       └── ca_dtpb_button_pressed.png   # 按下后：灰柱 + 绿帽
 │   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
 │   ├── sounds/                   # 音效（待添加）
 │   └── ui/                       # 自定义界面（待添加）
@@ -68,7 +68,7 @@
 
 ## 本地运行（开发）
 
-1. 将 `behavior_packs/dtpb` 与 `resource_packs/dtpb` 分别复制（或符号链接）到基岩版开发目录 `development_behavior_packs` 与 `development_resource_packs`（两个目录都在 `games/com.mojang/` 下：
+1. 将 `behavior_packs/ca_dtpb` 与 `resource_packs/ca_dtpb` 分别复制（或符号链接）到基岩版开发目录 `development_behavior_packs` 与 `development_resource_packs`（两个目录都在 `games/com.mojang/` 下：
    - Windows：`%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\`；
    - Android：`Android/data/com.mojang.minecraftpe/files/games/com.mojang/`）。
 2. 创建（或打开）一个世界，启用行为包 **不要按下按钮 (DTPB)**——行为包已声明对资源包的依赖，资源包会自动一并启用。
@@ -95,8 +95,8 @@
 
 | 内容 | 许可证 |
 | --- | --- |
-| Add-on 逻辑 / 代码（`behavior_packs/dtpb/`） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
-| 地图、纹理、模型等创作性资产（`resource_packs/dtpb/` 等） | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · 详见 [LICENSE-ASSETS.md](./LICENSE-ASSETS.md) |
+| Add-on 逻辑 / 代码（`behavior_packs/ca_dtpb/`） | [PolyForm Noncommercial License 1.0.0](./LICENSE) |
+| 地图、纹理、模型等创作性资产（`resource_packs/ca_dtpb/` 等） | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · 详见 [LICENSE-ASSETS.md](./LICENSE-ASSETS.md) |
 
 两者均允许任何**非商业目的**的使用、修改与分发（须遵守各许可证的署名、相同方式共享等条款）；**商业使用需另行获得授权**。
 

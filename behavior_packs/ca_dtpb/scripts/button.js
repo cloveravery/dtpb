@@ -2,11 +2,11 @@
  * 按钮 —— 游戏中唯一的“道具”：一个明摆着告诉你别按的按钮。
  *
  * 实现方式（查证结论）：
- * - 外观与按下变绿：BP blocks/button.json 里的方块状态 dtpb:pressed +
+ * - 外观与按下变绿：BP blocks/button.json 里的方块状态 ca_dtpb:pressed +
  *   permutations 切换 material_instances 贴图（红帽 → 绿帽）。
  *   （方块变色用 permutations/material_instances；animations、animation_controllers
  *   是实体侧机制，方块不适用；aim_assist 是 1.21.50+ 的手柄瞄准辅助，与此无关。）
- * - 按下的捕捉：minecraft:custom_components（V1）在方块 JSON 中声明 dtpb:button，
+ * - 按下的捕捉：minecraft:custom_components（V1）在方块 JSON 中声明 ca_dtpb:button，
  *   由本文件在 system.beforeEvents.startup 阶段注册的 onPlayerInteract 处理。
  *   （server 2.x 必须用 startup 事件注册，worldInitialize 已移除。）
  */
@@ -15,8 +15,8 @@ import { system } from "@minecraft/server";
 
 import { triggerRandomConsequence } from "./consequences.js";
 
-const COMPONENT_ID = "dtpb:button";
-const STATE_PRESSED = "dtpb:pressed";
+const COMPONENT_ID = "ca_dtpb:button";
+const STATE_PRESSED = "ca_dtpb:pressed";
 
 export function setupButton() {
   system.beforeEvents.startup.subscribe((startup) => {

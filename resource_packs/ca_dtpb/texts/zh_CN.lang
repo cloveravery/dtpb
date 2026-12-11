@@ -4,6 +4,6 @@ pack.name=不要按下按钮 (DTPB) 资源包
 pack.description=一个按钮，和按下它之后的……后果。
 
 # 方块名称
-tile.dtpb:button.name=不要按下按钮
+tile.ca_dtpb:button.name=不要按下按钮
 
 # TODO: 游戏内文本（按钮提示、后果播报、计分板标题等）
