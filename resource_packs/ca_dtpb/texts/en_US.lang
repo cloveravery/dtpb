@@ -5,5 +5,6 @@ pack.description=One button, and the consequences of pressing it.
 
 # Block names
 tile.ca_dtpb:button.name=Don't Press The Button
+tile.ca_dtpb:button_cap.name=Don't Press The Button · Cap
 
 # TODO: In-game texts (button hints, consequence announcements, scoreboard title, etc.)

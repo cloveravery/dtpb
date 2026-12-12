@@ -1,38 +1,47 @@
 /**
  * 按钮 —— 游戏中唯一的“道具”：一个明摆着告诉你别按的按钮。
  *
- * 实现方式（查证结论）：
- * - 外观与按下变绿：BP blocks/button.json 里的方块状态 ca_dtpb:pressed +
- *   permutations 切换 material_instances 贴图（红帽 → 绿帽）。
- *   按钮帽的六个面在几何模型里绑定了自定义材质名 cap，
- *   与柱体（* 默认材质）分贴图渲染（原版 shelf_mushroom 同款做法）。
- * - 按下的捕捉：minecraft:custom_components（V1）在方块 JSON 中声明 ca_dtpb:button，
- *   由本文件在 mc.system.beforeEvents.startup 阶段注册的 onPlayerInteract 处理。
- *   （server 2.x 必须用 startup 事件注册，worldInitialize 已移除。）
- * - 只有按钮帽响应：选区箱缩到帽足印（10×16×10），且 face === "Up"
- *   （点中选区顶面 = 帽正下方）才触发；点柱体侧面 / 底座无反应。
- * - 弹回（绿帽复位红帽）：resetButton 定义在本模块（私有），
- *   作为参数注入 triggerRandomConsequence，由各后果函数在事件结束时手动调用。
+ * 双方块结构（像原版按钮一样“只有帽能按”）：
+ * - ca_dtpb:button（柱体，下格）：底座 4px + 柱体 16px，碰撞/选区 12×16×12。
+ *   放置时自动在上格补一个按钮帽；被破坏时连同上方的帽一起移除。
+ * - ca_dtpb:button_cap（按钮帽，上格）：10×4×10 小方块，无碰撞，
+ *   选区 = 帽本体——点到帽的任意一面（顶面或侧面）都算“按下”。
+ *   支撑（柱体）消失时像原版按钮一样自动弹出。
+ *
+ * 按下变绿：ca_dtpb:pressed 状态 + permutations 只换 cap 材质（红 → 绿）。
+ * 事件捕捉：minecraft:custom_components（V1）在方块 JSON 中声明，
+ * 由本文件在 mc.system.beforeEvents.startup 阶段注册
+ * （server 2.x 必须用 startup 事件注册，worldInitialize 已移除）。
+ * 弹回：resetButton（本模块私有）注入 triggerRandomConsequence，
+ * 由各后果函数在事件结束时手动调用。
  */
 
 import * as mc from "@minecraft/server";
 
 import * as conseq from "./consequences.js";
 
-const BLOCK_ID = "ca_dtpb:button"; // 方块 ID（弹回守卫用）
-const COMPONENT_ID = "ca_dtpb:button"; // 自定义组件 ID（声明于 blocks/button.json）
+const PILLAR_ID = "ca_dtpb:button"; // 柱体方块（下格）
+const CAP_ID = "ca_dtpb:button_cap"; // 按钮帽方块（上格，可点击）
+const PILLAR_COMPONENT_ID = "ca_dtpb:button_base";
+const CAP_COMPONENT_ID = "ca_dtpb:button";
 const STATE_PRESSED = "ca_dtpb:pressed";
 
+/** 取方块正上/正下方的相邻方块（未加载等异常返回 undefined） */
+function neighborBlock(dimension, block, dy) {
+  const { x, y, z } = block.location;
+  return dimension.getBlock({ x: x, y: y + dy, z: z });
+}
+
 /**
- * 弹回：把按钮从“已按下”（绿帽）复位为“未按下”（红帽）。
- * 自带守卫：事件期间按钮被破坏 / 被替换、或已处于弹起状态时静默跳过。
- * @param {mc.Block} block 按钮方块
+ * 弹回：把按钮帽从“已按下”（绿）复位为“未按下”（红）。
+ * 守卫：事件期间帽被破坏 / 被替换、或已处于弹起状态时静默跳过。
+ * @param {mc.Block} capBlock 按钮帽方块
  */
-function resetButton(block) {
+function resetButton(capBlock) {
   try {
-    if (block.typeId !== BLOCK_ID) return;
-    if (block.permutation.getState(STATE_PRESSED) !== true) return;
-    block.setPermutation(block.permutation.withState(STATE_PRESSED, false));
+    if (capBlock.typeId !== CAP_ID) return;
+    if (capBlock.permutation.getState(STATE_PRESSED) !== true) return;
+    capBlock.setPermutation(capBlock.permutation.withState(STATE_PRESSED, false));
   } catch {
     // 所在区块可能已卸载等异常：静默跳过
   }
@@ -40,14 +49,31 @@ function resetButton(block) {
 
 export function setupButton() {
   mc.system.beforeEvents.startup.subscribe((startup) => {
-    startup.blockComponentRegistry.registerCustomComponent(COMPONENT_ID, {
-      onPlayerInteract(event) {
-        const { block, player, dimension, face } = event;
-        if (player === undefined) return;
+    const registry = startup.blockComponentRegistry;
 
-        // 只有点中按钮帽（选区顶面，帽正下方）才触发；
-        // 点柱体侧面 / 底座无反应
-        if (face !== "Up") return;
+    // ── 柱体：自动放帽 / 拆帽 ──────────────────────────
+    registry.registerCustomComponent(PILLAR_COMPONENT_ID, {
+      onPlace(event) {
+        const { block, dimension } = event;
+        const above = neighborBlock(dimension, block, 1);
+        if (above !== undefined && above.typeId === "minecraft:air") {
+          above.setType(CAP_ID); // 放柱子时自动补一个按钮帽
+        }
+      },
+      onBreak(event) {
+        const { block, dimension } = event;
+        const above = neighborBlock(dimension, block, 1);
+        if (above !== undefined && above.typeId === CAP_ID) {
+          above.setType("minecraft:air"); // 柱子没了，帽一起走
+        }
+      },
+    });
+
+    // ── 按钮帽：点击 / 支撑检测 ────────────────────────
+    registry.registerCustomComponent(CAP_COMPONENT_ID, {
+      onPlayerInteract(event) {
+        const { block, player, dimension } = event;
+        if (player === undefined) return;
 
         // 已按下（绿帽）：事件进行中，等后果函数结束时弹回
         if (block.permutation.getState(STATE_PRESSED) === true) return;
@@ -64,6 +90,13 @@ export function setupButton() {
 
         // 触发后果事件池（注入弹回函数，供各后果在事件结束时调用）
         conseq.triggerRandomConsequence(block, player, resetButton);
+      },
+      onNeighborChanged(event) {
+        const { block, dimension } = event;
+        const below = neighborBlock(dimension, block, -1);
+        if (below === undefined || below.typeId !== PILLAR_ID) {
+          block.setType("minecraft:air"); // 柱体没了：像原版按钮一样弹出
+        }
       },
     });
   });

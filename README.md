@@ -21,10 +21,11 @@
 
 ## 按钮的实现方式
 
-- **方块**：`ca_dtpb:button`（BP `blocks/button.json`）。外观 24px 高（1.5 格）——4px 底座 + 16px 灰色柱体 + 4px 按钮帽；碰撞箱 12×16×12（引擎上限即 16px，“只有柱体”，按钮帽不碰撞）；**选区箱缩到帽足印 10×10**，且只有点中选区顶面（帽正下方）才触发。
+- **双方块结构**（像原版按钮一样“只有帽能按”）：柱体 `ca_dtpb:button`（下格：4px 底座 + 16px 灰柱，碰撞/选区 12×16×12）+ 按钮帽 `ca_dtpb:button_cap`（上格：10×4×10，无碰撞，**选区 = 帽本体**）。放置柱体时脚本自动在上格补帽；柱体被破坏时帽一并移除；帽的支撑消失时也会像原版按钮一样自动弹出。
+- **只有帽能按**：选区就是帽本体——点到帽的顶面、侧面任意位置都算按下；点柱体 / 底座无任何反应。
 - **按钮帽独立材质**：几何模型里帽的六个面绑定自定义材质名 `cap`（原版式 per-face `material_instance`，geometry format 1.21.0），与柱体（`*` 默认材质）分贴图渲染。
-- **按下变绿**：`ca_dtpb:pressed` 方块状态 + `permutations` 只切换 `cap` 材质贴图（红帽 → 绿帽），柱体纹丝不动。
-- **JS 捕捉**：方块 JSON 声明 `minecraft:custom_components`（V1），脚本在 `system.beforeEvents.startup` 注册 `ca_dtpb:button` 组件的 `onPlayerInteract`——玩家右键时切换状态、播报，并调用后果事件池。
+- **按下变绿**：帽方块的 `ca_dtpb:pressed` 状态 + `permutations` 只切换 `cap` 材质贴图（红帽 → 绿帽），柱体纹丝不动。
+- **JS 捕捉**：帽方块声明 `ca_dtpb:button` 组件（`onPlayerInteract` 按下、`onNeighborChanged` 支撑检测），柱体声明 `ca_dtpb:button_base` 组件（`onPlace` 自动放帽、`onBreak` 拆帽），均在 `system.beforeEvents.startup` 注册。
 
 ## 为什么做这个
 
@@ -37,7 +38,8 @@
 ├── behavior_packs/ca_dtpb/          # 行为包（游戏核心）
 │   ├── manifest.json             # 包清单（data + script 模块 + 资源包依赖）
 │   ├── blocks/
-│   │   └── button.json           # 按钮方块：外观 / 碰撞 / pressed 状态与绿色变体
+│   │   ├── button.json           # 按钮柱体（放置时自动补帽）
+│   │   └── button_cap.json       # 按钮帽（可点击部分，选区=帽本体）
 │   ├── entities/                 # 实体（后果事件用生物等，待添加）
 │   ├── functions/                # mcfunction（待添加）
 │   ├── loot_tables/              # 战利品表（待添加）
