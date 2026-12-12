@@ -5,17 +5,11 @@
  * resetButton（弹回：绿帽复位红帽）由 button.js 作为参数注入，
  * 各后果函数须在事件真正结束时手动调用它。
  * 延时结算用 mc.system.runTimeout（一次性调度，非轮询）。
+ * 全体播报直接用 mc.world.sendMessage（全维度所有玩家）。
  * 本模块不反向依赖任何本地模块，依赖方向保持 main → button → conseq。
  */
 
 import * as mc from "@minecraft/server";
-
-/** 向按钮所在维度的所有玩家播报 */
-function broadcast(dimension, message) {
-  for (const player of dimension.getPlayers()) {
-    player.sendMessage(message);
-  }
-}
 
 /**
  * 后果 №001：无事发生。
@@ -28,13 +22,11 @@ function broadcast(dimension, message) {
  * @param {(block: mc.Block) => void} resetButton 弹回函数（由 button.js 注入）
  */
 function consequenceNothingHappens(block, _player, resetButton) {
-  const dimension = block.dimension;
-
   // t=0：无事发生（按钮播报“后果即将到来！”即事件起点）
 
   mc.system.runTimeout(() => {
     // t=10s：事件结束
-    broadcast(dimension, "§a无事发生，事件结束。§r");
+    mc.world.sendMessage("§a无事发生，事件结束。§r");
     resetButton(block); // 末尾手动弹回：绿帽 → 红帽，按钮可再次按下
   }, 200); // 20 tick/秒 × 10 秒 = 200 刻
 }
