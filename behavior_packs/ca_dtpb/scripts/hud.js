@@ -47,3 +47,16 @@ export function showTitle(player, title, staySeconds = 10) {
 export function showSubtitle(player, subtitle) {
   player.onScreenDisplay.setSubtitle(subtitle);
 }
+
+/**
+ * 提前撤掉当前显示中的 title（连带当前 subtitle 一起清除）。
+ *
+ * 适用“常驻 title 的事件提前结束”场景：事件开始时 showTitle 常驻，
+ * 结束时 clearTitle 收尾——不必预估时长，也不用周期性续期。
+ * 底层是官方机制：setTitle 传空字符串即清除当前 title 显示
+ * （等价于命令 /title clear；配合 JSON UI 淡出归零，消失是瞬时的）。
+ * @param {mc.Player} player 目标玩家
+ */
+export function clearTitle(player) {
+  player.onScreenDisplay.setTitle("");
+}
