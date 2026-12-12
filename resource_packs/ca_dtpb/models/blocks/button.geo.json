@@ -1,11 +1,11 @@
 {
-  "format_version": "1.16.0",
+  "format_version": "1.21.0",
   "minecraft:geometry": [
     {
       "description": {
         "identifier": "geometry.ca_dtpb_button",
         "texture_width": 16,
-        "texture_height": 32,
+        "texture_height": 16,
         "visible_bounds_width": 3,
         "visible_bounds_height": 3,
         "visible_bounds_offset": [0, 0.75, 0]
@@ -43,12 +43,12 @@
               "origin": [-5, 20, -5],
               "size": [10, 4, 10],
               "uv": {
-                "north": { "uv": [3, 24], "uv_size": [10, 4] },
-                "south": { "uv": [3, 24], "uv_size": [10, 4] },
-                "east": { "uv": [3, 24], "uv_size": [10, 4] },
-                "west": { "uv": [3, 24], "uv_size": [10, 4] },
-                "up": { "uv": [3, 18], "uv_size": [10, 10] },
-                "down": { "uv": [3, 18], "uv_size": [10, 10] }
+                "north": { "uv": [3, 12], "uv_size": [10, 4], "material_instance": "cap" },
+                "south": { "uv": [3, 12], "uv_size": [10, 4], "material_instance": "cap" },
+                "east": { "uv": [3, 12], "uv_size": [10, 4], "material_instance": "cap" },
+                "west": { "uv": [3, 12], "uv_size": [10, 4], "material_instance": "cap" },
+                "up": { "uv": [3, 3], "uv_size": [10, 10], "material_instance": "cap" },
+                "down": { "uv": [3, 3], "uv_size": [10, 10], "material_instance": "cap" }
               }
             }
           ]

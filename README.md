@@ -21,8 +21,9 @@
 
 ## 按钮的实现方式
 
-- **方块**：`ca_dtpb:button`（BP `blocks/button.json`）。外观 24px 高（1.5 格）——4px 底座 + 16px 灰色柱体 + 4px 按钮帽；碰撞 / 选区箱只有 16px（引擎上限即 16px，“只有柱体”，按钮帽不参与碰撞）。
-- **按下变绿**：`ca_dtpb:pressed` 方块状态 + `permutations` 切换 `material_instances` 贴图（红帽 → 绿帽）。方块变色用的是 permutations / material_instances，与 animations、animation_controllers（实体侧机制）以及 aim_assist（1.21.50+ 的手柄瞄准辅助）无关。
+- **方块**：`ca_dtpb:button`（BP `blocks/button.json`）。外观 24px 高（1.5 格）——4px 底座 + 16px 灰色柱体 + 4px 按钮帽；碰撞箱 12×16×12（引擎上限即 16px，“只有柱体”，按钮帽不碰撞）；**选区箱缩到帽足印 10×10**，且只有点中选区顶面（帽正下方）才触发。
+- **按钮帽独立材质**：几何模型里帽的六个面绑定自定义材质名 `cap`（原版式 per-face `material_instance`，geometry format 1.21.0），与柱体（`*` 默认材质）分贴图渲染。
+- **按下变绿**：`ca_dtpb:pressed` 方块状态 + `permutations` 只切换 `cap` 材质贴图（红帽 → 绿帽），柱体纹丝不动。
 - **JS 捕捉**：方块 JSON 声明 `minecraft:custom_components`（V1），脚本在 `system.beforeEvents.startup` 注册 `ca_dtpb:button` 组件的 `onPlayerInteract`——玩家右键时切换状态、播报，并调用后果事件池。
 
 ## 为什么做这个
@@ -53,8 +54,9 @@
 │   ├── textures/
 │   │   ├── terrain_texture.json  # 贴图注册（短名 → 路径）
 │   │   └── blocks/
-│   │       ├── ca_dtpb_button.png           # 未按下：灰柱 + 红帽
-│   │       └── ca_dtpb_button_pressed.png   # 按下后：灰柱 + 绿帽
+│   │       ├── ca_dtpb_pillar.png          # 柱体 / 底座（灰）
+│   │       ├── ca_dtpb_cap.png             # 按钮帽（红，未按下）
+│   │       └── ca_dtpb_cap_pressed.png     # 按钮帽（绿，按下后）
 │   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
 │   ├── sounds/                   # 音效（待添加）
 │   └── ui/

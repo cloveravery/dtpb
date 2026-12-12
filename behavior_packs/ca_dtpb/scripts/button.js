@@ -4,11 +4,13 @@
  * 实现方式（查证结论）：
  * - 外观与按下变绿：BP blocks/button.json 里的方块状态 ca_dtpb:pressed +
  *   permutations 切换 material_instances 贴图（红帽 → 绿帽）。
- *   （方块变色用 permutations/material_instances；animations、animation_controllers
- *   是实体侧机制，方块不适用；aim_assist 是 1.21.50+ 的手柄瞄准辅助，与此无关。）
+ *   按钮帽的六个面在几何模型里绑定了自定义材质名 cap，
+ *   与柱体（* 默认材质）分贴图渲染（原版 shelf_mushroom 同款做法）。
  * - 按下的捕捉：minecraft:custom_components（V1）在方块 JSON 中声明 ca_dtpb:button，
  *   由本文件在 mc.system.beforeEvents.startup 阶段注册的 onPlayerInteract 处理。
  *   （server 2.x 必须用 startup 事件注册，worldInitialize 已移除。）
+ * - 只有按钮帽响应：选区箱缩到帽足印（10×16×10），且 face === "Up"
+ *   （点中选区顶面 = 帽正下方）才触发；点柱体侧面 / 底座无反应。
  * - 弹回（绿帽复位红帽）：resetButton 定义在本模块（私有），
  *   作为参数注入 triggerRandomConsequence，由各后果函数在事件结束时手动调用。
  */
@@ -40,13 +42,17 @@ export function setupButton() {
   mc.system.beforeEvents.startup.subscribe((startup) => {
     startup.blockComponentRegistry.registerCustomComponent(COMPONENT_ID, {
       onPlayerInteract(event) {
-        const { block, player, dimension } = event;
+        const { block, player, dimension, face } = event;
         if (player === undefined) return;
+
+        // 只有点中按钮帽（选区顶面，帽正下方）才触发；
+        // 点柱体侧面 / 底座无反应
+        if (face !== "Up") return;
 
         // 已按下（绿帽）：事件进行中，等后果函数结束时弹回
         if (block.permutation.getState(STATE_PRESSED) === true) return;
 
-        // 红 → 绿：切换到 pressed 排列组合（材质换绿色贴图）
+        // 红 → 绿：切换到 pressed 排列组合（cap 材质换绿色贴图）
         block.setPermutation(block.permutation.withState(STATE_PRESSED, true));
 
         const name = player.name;

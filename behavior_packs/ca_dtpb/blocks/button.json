@@ -14,7 +14,11 @@
       "minecraft:geometry": "geometry.ca_dtpb_button",
       "minecraft:material_instances": {
         "*": {
-          "texture": "ca_dtpb_button",
+          "texture": "ca_dtpb_pillar",
+          "render_method": "opaque"
+        },
+        "cap": {
+          "texture": "ca_dtpb_cap",
           "render_method": "opaque"
         }
       },
@@ -23,8 +27,8 @@
         "size": [12, 16, 12]
       },
       "minecraft:selection_box": {
-        "origin": [-6, 0, -6],
-        "size": [12, 16, 12]
+        "origin": [-5, 0, -5],
+        "size": [10, 16, 10]
       },
       "minecraft:light_dampening": 0,
       "minecraft:destructible_by_mining": {
@@ -41,7 +45,11 @@
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "ca_dtpb_button_pressed",
+              "texture": "ca_dtpb_pillar",
+              "render_method": "opaque"
+            },
+            "cap": {
+              "texture": "ca_dtpb_cap_pressed",
               "render_method": "opaque"
             }
           }

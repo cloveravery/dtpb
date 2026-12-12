@@ -4,11 +4,14 @@
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
-    "ca_dtpb_button": {
-      "textures": "textures/blocks/ca_dtpb_button"
+    "ca_dtpb_pillar": {
+      "textures": "textures/blocks/ca_dtpb_pillar"
     },
-    "ca_dtpb_button_pressed": {
-      "textures": "textures/blocks/ca_dtpb_button_pressed"
+    "ca_dtpb_cap": {
+      "textures": "textures/blocks/ca_dtpb_cap"
+    },
+    "ca_dtpb_cap_pressed": {
+      "textures": "textures/blocks/ca_dtpb_cap_pressed"
     }
   }
 }
