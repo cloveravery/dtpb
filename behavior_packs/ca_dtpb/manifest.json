@@ -38,10 +38,8 @@
   "metadata": {
     "authors": ["CloverAvery"],
     "license": "PolyForm-Noncommercial-1.0.0",
-    "urls": [
-      "https://project.cloveravery.com/dtpb",
-      "https://github.com/cloveravery/dtpb"
-    ],
+    "url": "https://project.cloveravery.com/dtpb",
+    "product_type": "addon",
     "generated_with": {
       "vscode": ["1.148.0"],
       "pi": ["1.5.2"]
