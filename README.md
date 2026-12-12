@@ -61,7 +61,11 @@
 │   │       ├── ca_dtpb_cap.png             # 按钮帽（绿，未按下）
 │   │       └── ca_dtpb_cap_pressed.png     # 按钮帽（红，按下后）
 │   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
-│   ├── sounds/                   # 音效（待添加）
+│   ├── sounds/
+│   │   ├── sound_definitions.json  # 音效定义（ID → 文件）
+│   │   └── dtpb/
+│   │       ├── gedeng.ogg          # 咯噔·心一沉（超低频轰鸣）
+│   │       └── heartbeat.ogg       # 咯噔·漏跳一拍（心跳错拍）
 │   └── ui/
 │       └── hud_screen.json       # HUD 覆盖：actionbar 移至左上（公告栏位）；title/subtitle 顶部居中
 ├── package.json

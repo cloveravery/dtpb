@@ -23,6 +23,7 @@
   | --- | --- | --- |
   | `behavior_packs/.../blocks/*.json` | `1.21.10` | custom_components（V1）/ states / permutations |
   | `resource_packs/.../models/blocks/*.geo.json` | `1.21.0` | per-face `material_instance`（对齐原版 shelf_mushroom） |
+  | `resource_packs/.../sounds/sound_definitions.json` | `1.14.0` | 音效定义体系独立，原版沿用 |
   | 各 `manifest.json` | `2` | pack manifest 专用体系 |
 
 ## 脚本（JavaScript）文件结构
