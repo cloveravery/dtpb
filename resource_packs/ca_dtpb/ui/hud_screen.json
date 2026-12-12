@@ -3,9 +3,9 @@
   "hud_actionbar_text": {
     "type": "image",
     "size": [ "100%c + 12px", "100%c + 5px" ],
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "offset": [ 10, 10 ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "offset": [ 10, 0 ],
     "texture": "textures/ui/hud_tip_text_background",
     "alpha": "@hud.anim_actionbar_text_background_alpha_out",
     "controls": [
@@ -58,7 +58,7 @@
                 "text": "#text",
                 "layer": 31,
                 "localize": false,
-                "font_size": "extra_large",
+                "font_size": "large",
                 "variables": [
                   {
                     "requires": "(not $title_shadow)",
