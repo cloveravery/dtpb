@@ -62,7 +62,7 @@
 │   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
 │   ├── sounds/                   # 音效（待添加）
 │   └── ui/
-│       └── hud_screen.json       # HUD 覆盖：actionbar 移至屏幕左侧
+│       └── hud_screen.json       # HUD 覆盖：actionbar 移至屏幕左侧；title/subtitle 移至顶部居中
 ├── package.json
 ├── LICENSE                # 代码许可（PolyForm Noncommercial 1.0.0）
 ├── LICENSE-ASSETS.md      # 资产许可（CC BY-NC-SA 4.0）
