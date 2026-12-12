@@ -2,9 +2,9 @@
  * 按钮 —— 游戏中唯一的“道具”：一个明摆着告诉你别按的按钮。
  *
  * 双方块结构（像原版按钮一样“只有帽能按”）：
- * - ca_dtpb:button（柱体，下格）：底座 4px + 柱体 16px，碰撞/选区 12×16×12。
+ * - ca_dtpb:button_pillar（按钮柱体，下格）：底座 4px + 柱体 16px，碰撞/选区 12×16×12。
  *   放置时自动在上格补一个按钮帽；被破坏时连同上方的帽一起移除。
- * - ca_dtpb:button_cap（按钮帽，上格）：10×4×10 小方块，无碰撞，
+ * - ca_dtpb:button（按钮帽，上格）：10×4×10 小方块，无碰撞，
  *   选区 = 帽本体——点到帽的任意一面（顶面或侧面）都算“按下”。
  *   支撑（柱体）消失时像原版按钮一样自动弹出。
  *
@@ -21,9 +21,9 @@ import * as mc from "@minecraft/server";
 
 import * as conseq from "./consequences.js";
 
-const PILLAR_ID = "ca_dtpb:button"; // 柱体方块（下格）
-const CAP_ID = "ca_dtpb:button_cap"; // 按钮帽方块（上格，可点击）
-const PILLAR_COMPONENT_ID = "ca_dtpb:button_base";
+const PILLAR_ID = "ca_dtpb:button_pillar"; // 按钮柱体方块（下格）
+const CAP_ID = "ca_dtpb:button"; // 按钮帽方块（上格，可点击）
+const PILLAR_COMPONENT_ID = "ca_dtpb:button_pillar";
 const CAP_COMPONENT_ID = "ca_dtpb:button";
 const STATE_PRESSED = "ca_dtpb:pressed";
 

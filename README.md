@@ -21,11 +21,11 @@
 
 ## 按钮的实现方式
 
-- **双方块结构**（像原版按钮一样“只有帽能按”）：柱体 `ca_dtpb:button`（下格：4px 底座 + 16px 灰柱，碰撞/选区 12×16×12）+ 按钮帽 `ca_dtpb:button_cap`（上格：10×4×10，无碰撞，**选区 = 帽本体**）。放置柱体时脚本自动在上格补帽；柱体被破坏时帽一并移除；帽的支撑消失时也会像原版按钮一样自动弹出。
+- **双方块结构**（像原版按钮一样“只有帽能按”）：按钮柱体 `ca_dtpb:button_pillar`（下格：4px 底座 + 16px 灰柱，碰撞/选区 12×16×12）+ 按钮（帽）`ca_dtpb:button`（上格：10×4×10，无碰撞，**选区 = 帽本体**）。放置柱体时脚本自动在上格补帽；柱体被破坏时帽一并移除；帽的支撑消失时也会像原版按钮一样自动弹出。
 - **只有帽能按**：选区就是帽本体——点到帽的顶面、侧面任意位置都算按下；点柱体 / 底座无任何反应。
 - **按钮帽独立材质**：几何模型里帽的六个面绑定自定义材质名 `cap`（原版式 per-face `material_instance`，geometry format 1.21.0），与柱体（`*` 默认材质）分贴图渲染。
 - **按下变红**：帽方块的 `ca_dtpb:pressed` 状态 + `permutations` 只切换 `cap` 材质贴图（绿帽 → 红帽：默认绿色表示“可以按”，事件进行中变红警示），柱体纹丝不动。
-- **JS 捕捉**：帽方块声明 `ca_dtpb:button` 组件（`onPlayerInteract` 按下、`onNeighborChanged` 支撑检测），柱体声明 `ca_dtpb:button_base` 组件（`onPlace` 自动放帽、`onBreak` 拆帽），均在 `system.beforeEvents.startup` 注册。
+- **JS 捕捉**：按钮（帽）声明 `ca_dtpb:button` 组件（`onPlayerInteract` 按下、`onNeighborChanged` 支撑检测），柱体声明 `ca_dtpb:button_pillar` 组件（`onPlace` 自动放帽、`onBreak` 拆帽），均在 `system.beforeEvents.startup` 注册。
 
 ## 为什么做这个
 
@@ -38,8 +38,8 @@
 ├── behavior_packs/ca_dtpb/          # 行为包（游戏核心）
 │   ├── manifest.json             # 包清单（data + script 模块 + 资源包依赖）
 │   ├── blocks/
-│   │   ├── button.json           # 按钮柱体（放置时自动补帽）
-│   │   └── button_cap.json       # 按钮帽（可点击部分，选区=帽本体）
+│   │   ├── button_pillar.json    # 按钮柱体（放置时自动补帽）
+│   │   └── button.json           # 按钮（可点击的帽，选区=帽本体）
 │   ├── entities/                 # 实体（后果事件用生物等，待添加）
 │   ├── functions/                # mcfunction（待添加）
 │   ├── loot_tables/              # 战利品表（待添加）

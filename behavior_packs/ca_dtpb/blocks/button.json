@@ -3,34 +3,58 @@
   "minecraft:block": {
     "description": {
       "identifier": "ca_dtpb:button",
-      "menu_category": {
-        "category": "construction"
+      "states": {
+        "ca_dtpb:pressed": [false, true]
       }
     },
     "components": {
       "minecraft:geometry": "geometry.ca_dtpb_button",
       "minecraft:material_instances": {
         "*": {
-          "texture": "ca_dtpb_pillar",
+          "texture": "ca_dtpb_cap",
+          "render_method": "opaque"
+        },
+        "cap": {
+          "texture": "ca_dtpb_cap",
           "render_method": "opaque"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-6, 0, -6],
-        "size": [12, 16, 12]
-      },
+      "minecraft:collision_box": false,
       "minecraft:selection_box": {
-        "origin": [-6, 0, -6],
-        "size": [12, 16, 12]
+        "origin": [-5, 4, -5],
+        "size": [10, 4, 10]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": ["up"],
+            "block_filter": ["ca_dtpb:button_pillar"]
+          }
+        ]
       },
       "minecraft:light_dampening": 0,
-      "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 1.5
-      },
+      "minecraft:destructible_by_mining": false,
       "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 30
+        "explosion_resistance": 5
       },
-      "minecraft:custom_components": ["ca_dtpb:button_base"]
-    }
+      "minecraft:custom_components": ["ca_dtpb:button"]
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('ca_dtpb:pressed') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ca_dtpb_cap",
+              "render_method": "opaque"
+            },
+            "cap": {
+              "texture": "ca_dtpb_cap_pressed",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
   }
 }
