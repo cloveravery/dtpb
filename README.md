@@ -49,8 +49,7 @@
 │       ├── button.js             # 按钮：捕捉按下、弹回函数（注入给后果）
 │       ├── consequences.js       # 后果事件池：随机挑选“后果”
 │       ├── scoreboard.js         # 计分板：记录玩家死亡次数
-│       ├── hud.js                # HUD 播报：showTitle 等显示工具
-│       └── test.js               # /ca_dtpb:test 开发命令（发布时删除）
+│       └── hud.js                # HUD 播报：showTitle 等显示工具
 ├── resource_packs/ca_dtpb/          # 资源包（外观 / 音效 / 界面 / 本地化）
 │   ├── manifest.json             # 包清单（resources 模块）
 │   ├── models/blocks/
