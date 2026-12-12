@@ -71,7 +71,7 @@
                 ],
                 "shadow": "$show_shadow",
                 "text_alignment": "center",
-                "offset": [ 0, 6 ],
+                "offset": [ 0, 3 ],
                 "bindings": [
                   {
                     "binding_name": "#hud_title_text_string",
@@ -154,5 +154,39 @@
         }
       }
     ]
+  },
+  "anim_title_text_alpha_in": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 0,
+    "from": 0,
+    "to": 1,
+    "next": "@hud.anim_title_text_alpha_stay"
+  },
+  "anim_title_text_alpha_out": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 0,
+    "from": 1,
+    "to": 0,
+    "destroy_at_end": "hud_title_text",
+    "end_event": "hud_title_text_complete"
+  },
+  "anim_title_background_alpha_in": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 0,
+    "from": 0,
+    "to": "$title_alpha",
+    "next": "@hud.anim_title_background_alpha_stay"
+  },
+  "anim_title_background_alpha_out": {
+    "anim_type": "alpha",
+    "easing": "linear",
+    "duration": 0,
+    "from": "$title_alpha",
+    "to": 0,
+    "destroy_at_end": "hud_title_text",
+    "end_event": "hud_title_text_complete"
   }
 }
