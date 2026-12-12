@@ -13,8 +13,9 @@ const TICKS_PER_SECOND = 20;
 /**
  * 在玩家屏幕顶部显示大标题（样式：顶部居中 + tip 边框）。
  * @param {mc.Player} player 目标玩家
- * @param {string | mc.RawMessage} title 标题文本：普通字符串，或 RawMessage
- *   （如 { translate: "dtpb.xxx" }，走 lang 字典翻译）
+ * @param {string | mc.RawMessage} title 标题：字符串按字面显示；
+ *   或 RawMessage 对象（如 { rawtext: [{ text: "你好" }, { selector: "@a" }] }），
+ *   翻译 / 选择器 / 计分板等占位由引擎解析
  * @param {number} [staySeconds=10] 停留时长（秒，支持小数），默认 10
  */
 export function showTitle(player, title, staySeconds = 10) {

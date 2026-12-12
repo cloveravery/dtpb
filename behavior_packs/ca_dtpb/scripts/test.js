@@ -9,7 +9,7 @@
  * 目前支持的 action：
  *   title → /ca_dtpb:test title <标题字符串 | RawMessage JSON> [停留秒数]
  *     例：/ca_dtpb:test title "警告：后果即将到来" 30
- *         /ca_dtpb:test title '{"translate": "dtpb.title.test"}' 60
+ *         /ca_dtpb:test title '{"rawtext":[{"text":"大家好"},{"selector":"@a"}]}' 60
  *     标题字符串含空格时用引号包裹；RawMessage JSON 建议用单引号包裹。
  */
 
@@ -71,23 +71,18 @@ export function setupTestCommand() {
 }
 
 /**
- * 标题参数解析：既支持普通字符串，也支持 RawMessage JSON 字典
- * （形如 {"translate": "..."} / {"text": "..."} / {"rawtext": [...]}）。
+ * 标题参数处理：把原始字符串直接交给 JSON 解析器——解析出对象就
+ * 原样作为 RawMessage 传给引擎（rawtext / text / translate /
+ * selector / score 等一切合法形态由引擎判定，这里不做任何字段校验）；
+ * 解析失败则按字面文本处理。
  * @param {string} raw 命令传入的字符串参数
  * @returns {string | object} 字符串或 RawMessage
  */
 function parseTitleArg(raw) {
   try {
-    const obj = JSON.parse(raw);
-    if (
-      obj !== null &&
-      typeof obj === "object" &&
-      ("translate" in obj || "text" in obj || "rawtext" in obj)
-    ) {
-      return obj; // RawMessage 字典
-    }
+    const parsed = JSON.parse(raw);
+    return parsed !== null && typeof parsed === "object" ? parsed : raw;
   } catch {
-    // 不是 JSON：按普通文本处理
+    return raw; // 非 JSON：按字面文本
   }
-  return raw;
 }
