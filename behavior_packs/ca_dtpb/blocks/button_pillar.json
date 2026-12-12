@@ -29,8 +29,7 @@
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 30
-      },
-      "minecraft:custom_components": ["ca_dtpb:button_pillar"]
+      }
     }
   }
 }

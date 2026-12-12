@@ -3,6 +3,9 @@
   "minecraft:block": {
     "description": {
       "identifier": "ca_dtpb:button",
+      "menu_category": {
+        "category": "items"
+      },
       "states": {
         "ca_dtpb:pressed": [false, true]
       }
