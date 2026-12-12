@@ -15,6 +15,7 @@
 
 import * as mc from "@minecraft/server";
 
+
 const TICKS_PER_SECOND = 20;
 
 /** 常驻时长：24 小时（tick）。引擎没有“无限”参数，用大数代替 */
@@ -33,10 +34,17 @@ const persistentOptions = {
 /** 当前的全局常驻 title（null = 无常驻） */
 let persistentTitle = null;
 
+/** 玩家加入监听是否已注册 */
+let joinListenerActive = false;
+
 /** 各玩家最新一条 subtitle 消息的令牌（用于取消过期的定时收尾） */
 const subtitleTokens = new Map();
 
-/** 玩家加入监听：把常驻 title 补显给后来者 */
+
+/**
+ * 玩家加入监听：把常驻 title 补显给后来者
+ * @param {mc.PlayerJoinAfterEvent} event 加入事件
+ */
 function onPlayerJoin(event) {
   mc.system.runTimeout(() => {
     if (persistentTitle === null) return;
@@ -47,8 +55,7 @@ function onPlayerJoin(event) {
   }, JOIN_DISPLAY_DELAY_TICKS);
 }
 
-/** 加入监听是否已注册 */
-let joinListenerActive = false;
+// ###########
 
 /**
  * 显示常驻大标题（顶部居中 + tip 边框）——全局广播。

@@ -1,0 +1,50 @@
+# 开发规范（DEVELOPMENT）
+
+本文件记录本项目的开发约定。多端协作（Windows 端 / 服务器端助手），双方都遵守。
+
+## 工作流
+
+- **每次开工前先 `git pull --ff-only`** 同步远程最新提交，再开始修改——
+  避免基于过期状态操作导致历史分叉。
+- 提交信息用中文，格式：`类型(范围): 摘要` + 详述（可选）。
+
+## lang 文件（.lang）
+
+- 注释统一使用**两个星号**开头：`** 注释内容`。
+
+## JSON format_version（版本政策）
+
+- 优先选用 **`1.21.0` ~ `1.21.130`** 区间内的版本；个别特殊文件另行说明
+  （如 pack manifest 固定 `format_version: 2`，属独立体系）。
+- **选用版本前必须查证该版本支持的功能**（Bedrock Wiki / Microsoft Learn
+  官方文档），不得凭记忆决定。
+- 当前在用（均已查证）：
+  | 文件 | 版本 | 依据 |
+  | --- | --- | --- |
+  | `behavior_packs/.../blocks/*.json` | `1.21.10` | custom_components（V1）/ states / permutations |
+  | `resource_packs/.../models/blocks/*.geo.json` | `1.21.0` | per-face `material_instance`（对齐原版 shelf_mushroom） |
+  | 各 `manifest.json` | `2` | pack manifest 专用体系 |
+
+## 脚本（JavaScript）文件结构
+
+自上而下依次为：
+
+```text
+文件头 JSDoc 注释
+import（官方模块，如 @minecraft/server）
+（空一行）
+import（本项目模块 ./xxx.js）
+（空两行）
+常量（const 字面量：ID、tick 数、配置对象等）
+（空一行）
+全局变量初始化（let 状态、Map 等可变全局）
+（空两行）
+私有函数（无 export 的函数等）
+// ###########
+导出函数（带 export 的，依次排列）
+```
+
+- import 统一命名空间风格：`import * as mc from "@minecraft/server"`，
+  本地模块别名：`but` / `conseq` / `score` / `hud`。
+- 私有函数与导出函数均带 JSDoc（参数、返回值、约定说明）。
+- 延时一律用 `mc.system.runTimeout`（一次性调度，非轮询）。

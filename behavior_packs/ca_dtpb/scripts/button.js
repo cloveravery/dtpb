@@ -26,12 +26,20 @@ import * as mc from "@minecraft/server";
 
 import * as conseq from "./consequences.js";
 
+
 const PILLAR_ID = "ca_dtpb:button_pillar"; // 按钮柱体方块（下格）
 const CAP_ID = "ca_dtpb:button"; // 按钮帽方块（上格，可点击）
 const CAP_COMPONENT_ID = "ca_dtpb:button";
 const STATE_PRESSED = "ca_dtpb:pressed";
 
-/** 取方块正上/正下方的相邻方块（未加载等异常返回 undefined） */
+
+/**
+ * 取方块正上/正下方的相邻方块（未加载等异常返回 undefined）
+ * @param {mc.Dimension} dimension 方块所在维度
+ * @param {mc.Block} block 参照方块
+ * @param {number} dy 偏移量（+1 上方 / -1 下方）
+ * @returns {mc.Block | undefined}
+ */
 function neighborBlock(dimension, block, dy) {
   const { x, y, z } = block.location;
   return dimension.getBlock({ x: x, y: y + dy, z: z });
@@ -51,6 +59,8 @@ function resetButton(capBlock) {
     // 所在区块可能已卸载等异常：静默跳过
   }
 }
+
+// ###########
 
 export function setupButton() {
   // ── 按钮帽：点击 / 支撑检测 ────────────────────────

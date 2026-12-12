@@ -10,6 +10,7 @@ import * as but from "./button.js";
 import * as conseq from "./consequences.js";
 import * as score from "./scoreboard.js";
 
+
 // 自定义方块组件必须在 startup 阶段注册（早于世界初始化）
 but.setupButton();
 
