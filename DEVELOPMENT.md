@@ -2,10 +2,18 @@
 
 本文件记录本项目的开发约定。多端协作（Windows 端 / 服务器端助手），双方都遵守。
 
-## 工作流
+## 工作流（分支模型）
 
-- **每次开工前先 `git pull --ff-only`** 同步远程最新提交，再开始修改——
-  避免基于过期状态操作导致历史分叉。
+- 日常开发在 **developing** 分支；main 只收里程碑合并（不设分支保护）。
+- **每次开工前先在 developing 上 `git pull --ff-only`** 同步远程最新提交，
+  再开始修改——避免基于过期状态操作导致历史分叉。
+- Windows 端长期 checkout 在 developing（VS Code 左下角可随时确认当前分支）。
+- 测试也发生在 developing——main 不是测试线，是里程碑存档线。
+- 合并（版本发布）由项目所有者拍板，仪式固定：
+  `git checkout main && git merge --no-ff developing` →
+  三个 manifest 的小版本号 +1（[1,0,0] → [1,1,0]）→
+  `git tag v1.x.0` → 推送 main 与 tag。
+- developing → main 单向流动，不反向合并。
 - 提交信息用中文，格式：`类型(范围): 摘要` + 详述（可选）。
 
 ## lang 文件（.lang）
