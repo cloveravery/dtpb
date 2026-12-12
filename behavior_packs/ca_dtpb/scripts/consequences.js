@@ -27,7 +27,7 @@ function consequenceNothingHappens(block, _player, resetButton) {
   mc.system.runTimeout(() => {
     // t=10s：事件结束
     mc.world.sendMessage("§a无事发生，事件结束。§r");
-    resetButton(block); // 末尾手动弹回：绿帽 → 红帽，按钮可再次按下
+    resetButton(block); // 末尾手动弹回：红帽 → 绿帽，按钮可再次按下
   }, 200); // 20 tick/秒 × 10 秒 = 200 刻
 }
 

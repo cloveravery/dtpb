@@ -24,7 +24,7 @@
 - **双方块结构**（像原版按钮一样“只有帽能按”）：柱体 `ca_dtpb:button`（下格：4px 底座 + 16px 灰柱，碰撞/选区 12×16×12）+ 按钮帽 `ca_dtpb:button_cap`（上格：10×4×10，无碰撞，**选区 = 帽本体**）。放置柱体时脚本自动在上格补帽；柱体被破坏时帽一并移除；帽的支撑消失时也会像原版按钮一样自动弹出。
 - **只有帽能按**：选区就是帽本体——点到帽的顶面、侧面任意位置都算按下；点柱体 / 底座无任何反应。
 - **按钮帽独立材质**：几何模型里帽的六个面绑定自定义材质名 `cap`（原版式 per-face `material_instance`，geometry format 1.21.0），与柱体（`*` 默认材质）分贴图渲染。
-- **按下变绿**：帽方块的 `ca_dtpb:pressed` 状态 + `permutations` 只切换 `cap` 材质贴图（红帽 → 绿帽），柱体纹丝不动。
+- **按下变红**：帽方块的 `ca_dtpb:pressed` 状态 + `permutations` 只切换 `cap` 材质贴图（绿帽 → 红帽：默认绿色表示“可以按”，事件进行中变红警示），柱体纹丝不动。
 - **JS 捕捉**：帽方块声明 `ca_dtpb:button` 组件（`onPlayerInteract` 按下、`onNeighborChanged` 支撑检测），柱体声明 `ca_dtpb:button_base` 组件（`onPlace` 自动放帽、`onBreak` 拆帽），均在 `system.beforeEvents.startup` 注册。
 
 ## 为什么做这个
@@ -56,9 +56,9 @@
 │   ├── textures/
 │   │   ├── terrain_texture.json  # 贴图注册（短名 → 路径）
 │   │   └── blocks/
-│   │       ├── ca_dtpb_pillar.png          # 柱体 / 底座（灰）
-│   │       ├── ca_dtpb_cap.png             # 按钮帽（红，未按下）
-│   │       └── ca_dtpb_cap_pressed.png     # 按钮帽（绿，按下后）
+│   │       ├── ca_dtpb_pillar.png          # 柱体 / 底座（拉丝钢）
+│   │       ├── ca_dtpb_cap.png             # 按钮帽（绿，未按下）
+│   │       └── ca_dtpb_cap_pressed.png     # 按钮帽（红，按下后）
 │   ├── texts/                    # 多语言文本（zh_CN / en_US，含方块名）
 │   ├── sounds/                   # 音效（待添加）
 │   └── ui/

@@ -8,7 +8,8 @@
  *   选区 = 帽本体——点到帽的任意一面（顶面或侧面）都算“按下”。
  *   支撑（柱体）消失时像原版按钮一样自动弹出。
  *
- * 按下变绿：ca_dtpb:pressed 状态 + permutations 只换 cap 材质（红 → 绿）。
+ * 按下变红：ca_dtpb:pressed 状态 + permutations 只换 cap 材质（绿 → 红）。
+ * 默认绿帽（安全），事件进行中红帽（危险）。
  * 事件捕捉：minecraft:custom_components（V1）在方块 JSON 中声明，
  * 由本文件在 mc.system.beforeEvents.startup 阶段注册
  * （server 2.x 必须用 startup 事件注册，worldInitialize 已移除）。
@@ -75,10 +76,10 @@ export function setupButton() {
         const { block, player, dimension } = event;
         if (player === undefined) return;
 
-        // 已按下（绿帽）：事件进行中，等后果函数结束时弹回
+        // 已按下（红帽）：事件进行中，等后果函数结束时弹回
         if (block.permutation.getState(STATE_PRESSED) === true) return;
 
-        // 红 → 绿：切换到 pressed 排列组合（cap 材质换绿色贴图）
+        // 绿 → 红：切换到 pressed 排列组合（cap 材质换红色贴图）
         block.setPermutation(block.permutation.withState(STATE_PRESSED, true));
 
         const name = player.name;
