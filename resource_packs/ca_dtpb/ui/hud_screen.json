@@ -188,5 +188,15 @@
     "to": 0,
     "destroy_at_end": "hud_title_text",
     "end_event": "hud_title_text_complete"
+  },
+  "anim_subtitle_text_alpha_stay": {
+    "anim_type": "wait",
+    "duration": 100,
+    "next": "@hud.anim_subtitle_text_alpha_out"
+  },
+  "anim_subtitle_background_alpha_stay": {
+    "anim_type": "wait",
+    "duration": 100,
+    "next": "@hud.anim_subtitle_background_alpha_out"
   }
 }

@@ -11,12 +11,12 @@ import * as mc from "@minecraft/server";
 const TICKS_PER_SECOND = 20;
 
 /**
- * 在玩家屏幕顶部显示大标题（样式：顶部居中 + tip 边框）。
+ * 显示大标题（顶部居中 + tip 边框）。staySeconds 给大值即为“常驻”。
  * @param {mc.Player} player 目标玩家
  * @param {string | mc.RawMessage} title 标题：字符串按字面显示；
  *   或 RawMessage 对象（如 { rawtext: [{ text: "你好" }, { selector: "@a" }] }），
  *   翻译 / 选择器 / 计分板等占位由引擎解析
- * @param {number} [staySeconds=10] 停留时长（秒，支持小数），默认 10
+ * @param {number} [staySeconds=10] 停留时长（秒，支持小数），默认 10；常驻可传大值（如 3600）
  */
 export function showTitle(player, title, staySeconds = 10) {
   player.onScreenDisplay.setTitle(title, {
@@ -24,4 +24,26 @@ export function showTitle(player, title, staySeconds = 10) {
     stayDuration: Math.max(1, Math.round(staySeconds * TICKS_PER_SECOND)),
     fadeOutDuration: 10, // 0.5 秒
   });
+}
+
+/**
+ * 显示一条事件副标题（title 下方的消息框），与常驻 title 解耦。
+ *
+ * 解耦机制：本函数只更新 subtitle 文本，不触发新的 title 显示周期——
+ * 引擎会在当前存活的 title 周期内独立触发 subtitle 自己的
+ * “淡入 → 停留 → 淡出”链（title 常驻不受影响，subtitle 走完动画自行消失）。
+ *
+ * 引擎限制（如实说明）：
+ * - 需要当前有存活的 title 显示周期（例如已用 showTitle 常驻），
+ *   否则 subtitle 不会上屏；
+ * - subtitle 的停留时长无法逐次从脚本指定（setSubtitle 没有时长参数）——
+ *   固定 5 秒（100 tick），由 RP/ui/hud_screen.json 中
+ *   anim_subtitle_text_alpha_stay / anim_subtitle_background_alpha_stay
+ *   的写死时长控制，要改常改那里。
+ *
+ * @param {mc.Player} player 目标玩家
+ * @param {string | mc.RawMessage} subtitle 消息文本（字符串或 RawMessage）
+ */
+export function showSubtitle(player, subtitle) {
+  player.onScreenDisplay.setSubtitle(subtitle);
 }
