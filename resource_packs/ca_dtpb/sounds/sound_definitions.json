@@ -18,6 +18,24 @@
           "volume": 1.0
         }
       ]
+    },
+    "ca_dtpb.edown": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/dtpb/edown",
+          "volume": 1.0
+        }
+      ]
+    },
+    "ca_dtpb.thud": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/dtpb/thud",
+          "volume": 1.0
+        }
+      ]
     }
   }
 }

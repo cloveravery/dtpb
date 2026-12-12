@@ -64,8 +64,10 @@
 │   ├── sounds/
 │   │   ├── sound_definitions.json  # 音效定义（ID → 文件）
 │   │   └── dtpb/
-│   │       ├── gedeng.ogg          # 咯噔·心一沉（超低频轰鸣）
-│   │       └── heartbeat.ogg       # 咯噔·漏跳一拍（心跳错拍）
+│   │       ├── gedeng.ogg          # 咯噔·心一沉（超低频轰鸣，合成）
+│   │       ├── heartbeat.ogg       # 咯噔·漏跳一拍（心跳错拍，合成）
+│   │       ├── edown.ogg           # 下坠音（freesound CC0）
+│   │       └── thud.ogg            # 钝击“咚”（freesound CC0）
 │   └── ui/
 │       └── hud_screen.json       # HUD 覆盖：actionbar 移至左上（公告栏位）；title/subtitle 顶部居中
 ├── package.json
