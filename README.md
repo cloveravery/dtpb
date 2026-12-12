@@ -43,8 +43,7 @@
 │   ├── structures/               # 结构文件（待添加）
 │   └── scripts/
 │       ├── main.js               # 入口：装配各模块
-│       ├── button.js             # 按钮：custom component 捕捉按下事件
-│       ├── buttonState.js        # 按钮状态工具：弹回（复位）等
+│       ├── button.js             # 按钮：捕捉按下、弹回函数（注入给后果）
 │       ├── consequences.js       # 后果事件池：随机挑选“后果”
 │       └── scoreboard.js         # 计分板：记录玩家死亡次数
 ├── resource_packs/ca_dtpb/          # 资源包（外观 / 音效 / 界面 / 本地化）
