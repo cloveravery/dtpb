@@ -4,14 +4,14 @@
     "name": "不要按下按钮 (DTPB) 资源包",
     "description": "《不要按下按钮》配套资源包：按钮外观、界面、音效与本地化文本等。",
     "uuid": "240a5737-3933-4ce8-b2e7-9cdf2d9bbd0d",
-    "version": [0, 1, 0],
+    "version": [1, 0, 0],
     "min_engine_version": [1, 21, 130]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "8bfd958d-5e86-4138-bae9-1013e07c55f3",
-      "version": [0, 1, 0]
+      "version": [1, 0, 0]
     }
   ],
   "metadata": {

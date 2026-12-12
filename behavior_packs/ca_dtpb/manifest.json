@@ -4,21 +4,21 @@
     "name": "不要按下按钮 (DTPB)",
     "description": "一个按钮，和按下它之后的……后果。基于 JavaScript 脚本 API 的基岩版小游戏。",
     "uuid": "cb07258a-39ab-4087-9281-8139cec41653",
-    "version": [0, 1, 0],
+    "version": [1, 0, 0],
     "min_engine_version": [1, 21, 130]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "2439edb6-a33d-4930-a275-bd8e0e87a0ae",
-      "version": [0, 1, 0]
+      "version": [1, 0, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "6a196fb7-10b3-49d0-b9ce-b71d48efbce9",
       "entry": "scripts/main.js",
-      "version": [0, 1, 0]
+      "version": [1, 0, 0]
     }
   ],
   "dependencies": [
@@ -32,7 +32,7 @@
     },
     {
       "uuid": "240a5737-3933-4ce8-b2e7-9cdf2d9bbd0d",
-      "version": [0, 1, 0]
+      "version": [1, 0, 0]
     }
   ],
   "metadata": {

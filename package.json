@@ -1,6 +1,6 @@
 {
   "name": "ca_dtpb",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "《不要按下按钮》— 基于 JavaScript 脚本 API 的 Minecraft 基岩版小游戏",
   "license": "PolyForm-Noncommercial-1.0.0",
