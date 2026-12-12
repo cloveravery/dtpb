@@ -1,20 +1,11 @@
 {
   "format_version": "1.14.0",
   "sound_definitions": {
-    "ca_dtpb.gedeng": {
+    "ca_dtpb.seb": {
       "category": "hostile",
       "sounds": [
         {
-          "name": "sounds/dtpb/gedeng",
-          "volume": 1.0
-        }
-      ]
-    },
-    "ca_dtpb.heartbeat": {
-      "category": "hostile",
-      "sounds": [
-        {
-          "name": "sounds/dtpb/heartbeat",
+          "name": "sounds/dtpb/seb",
           "volume": 1.0
         }
       ]
