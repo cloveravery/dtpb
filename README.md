@@ -42,7 +42,9 @@
 │   │   └── button.json           # 按钮（物品分类，可点击的帽）
 │   ├── entities/                 # 实体（后果事件用生物等，待添加）
 │   ├── functions/                # mcfunction（待添加）
-│   ├── loot_tables/              # 战利品表（待添加）
+│   ├── loot_tables/
+│   │   └── ca_dtpb/
+│   │       └── empty.json        # 空表：按钮与柱体任何形式消失均不掉落物品
 │   ├── structures/               # 结构文件（待添加）
 │   └── scripts/
 │       ├── main.js               # 入口：装配各模块
