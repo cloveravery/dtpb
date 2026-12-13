@@ -76,6 +76,9 @@ export function setupButton() {
         // 绿 → 红：切换到 pressed 排列组合（cap 材质换红色贴图）
         block.setPermutation(block.permutation.withState(STATE_PRESSED, true));
 
+        // 咔哒！（原版 random.click，位置化播放：按钮附近的所有人可闻）
+        dimension.playSound("random.click", block.center());
+
         const name = player.name;
         player.sendMessage(`§a[DTPB]§r ${name} 按下了按钮……后果即将到来！`);
         console.warn(
