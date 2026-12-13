@@ -9,6 +9,7 @@
 
 import * as mc from "@minecraft/server";
 
+import * as hud from "./hud.js";
 
 /** @type {Array<(block: mc.Block, player: mc.Player, resetButton: (block: mc.Block) => void) => void>} */
 const consequences = [
@@ -28,10 +29,15 @@ const consequences = [
  */
 function consequenceNothingHappens(block, _player, resetButton) {
   const dimension = block.dimension;
+  
+  hud.showTitle(`${_player.name}按下了按钮。。。。。`)
 
   mc.system.runTimeout(() => {
+    hud.showTitle(`咚咚。。。`);
     dimension.playSound("ca_dtpb.thud", block.center());
-    
+    mc.system.runTimeout(() => {
+      hud.clearTitle();
+    },40);
   },40);
 
   mc.system.runTimeout(() => {

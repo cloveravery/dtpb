@@ -48,7 +48,7 @@ const subtitleTokens = new Map();
 function onPlayerJoin(event) {
   mc.system.runTimeout(() => {
     if (persistentTitle === null) return;
-    const player = mc.world.getPlayer(event.playerId);
+    const player = mc.world.getPlayers(event.playerId);
     if (player !== undefined) {
       player.onScreenDisplay.setTitle(persistentTitle, persistentOptions);
     }
@@ -107,14 +107,15 @@ export function clearTitle() {
  */
 export function showSubtitle(player, subtitle, staySeconds = 5) {
   if (persistentTitle === null) {
-    player.onScreenDisplay.setSubtitle(subtitle); // 无常驻 title：退化处理
+    //player.onScreenDisplay.setSubtitle(subtitle); // setSubtitle不存在
+    player.onScreenDisplay.updateSubtitle(subtitle);
     return;
   }
 
   const title = persistentTitle;
 
   // 重显常驻 title + 消息 subtitle
-  player.onScreenDisplay.setTitle(title, { ...persistentOptions, subtitle: subtitle });
+  player.onScreenDisplay.setTitle(title, { subtitle: subtitle });
 
   // 记录令牌：之后的 showSubtitle / clearTitle 会让本次定时收尾失效
   const token = {};
