@@ -35,6 +35,7 @@ function consequenceNothingHappens(block, _player, resetButton) {
   mc.system.runTimeout(() => {
     hud.showTitle(`咚咚。。。`);
     dimension.playSound("ca_dtpb.thud", block.center());
+    hud.showSubtitle("咚咚。。", 3);
     mc.system.runTimeout(() => {
       hud.clearTitle();
     },40);
