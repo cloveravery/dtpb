@@ -20,6 +20,18 @@
 
 > **注意**：一切使用均须同时遵守 [Minecraft EULA](https://www.minecraft.net/eula)。EULA 禁止对 Minecraft 衍生作品进行商业性利用（commercial exploitation of Minecraft derivative works is prohibited by the EULA）。
 
+## 第三方资产溯源记录
+
+以下资产的许可（CC0）本身不要求署名，此记录仅为溯源便利；原始链接可后续翻阅下载时
+的浏览器历史补全：
+
+| 资产 | 来源 | 许可 | 原始链接 |
+| --- | --- | --- | --- |
+| `resource_packs/ca_dtpb/sounds/dtpb/edown.ogg` | freesound.org | Creative Commons 0 | 遗失 |
+| `resource_packs/ca_dtpb/sounds/dtpb/thud.ogg` | freesound.org | Creative Commons 0 | 遗失 |
+
+> 其余未列出的资产均为本仓库自制（程序生成），适用上表的 CC BY-NC-SA 4.0 资产层许可。
+
 ---
 
 以下为 CC BY-NC-SA 4.0 官方法律文本：

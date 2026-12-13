@@ -12,7 +12,7 @@
 - 合并（版本发布）由项目所有者拍板，仪式固定：
   `git checkout main && git merge --no-ff developing` →
   三个 manifest 的小版本号 +1（[1,0,0] → [1,1,0]）→
-  `git tag v1.x.0` → 推送 main 与 tag。
+  `git tag <名称>`（**每次合并必打，名称由项目所有者出**）→ 推送 main 与 tag。
 - developing → main 单向流动，不反向合并。
 - 提交信息用中文，格式：`类型(范围): 摘要` + 详述（可选）。
 
