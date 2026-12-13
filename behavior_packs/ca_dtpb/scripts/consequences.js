@@ -29,7 +29,10 @@ const consequences = [
 function consequenceNothingHappens(block, _player, resetButton) {
   const dimension = block.dimension;
 
-  // t=0：无事发生（按钮播报“后果即将到来！”即事件起点）
+  mc.system.runTimeout(() => {
+    dimension.playSound("ca_dtpb.thud", block.center());
+    
+  },40);
 
   mc.system.runTimeout(() => {
     // t=10s：事件结束

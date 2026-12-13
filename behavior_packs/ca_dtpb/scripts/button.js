@@ -92,7 +92,7 @@ export function setupButton() {
         const { block, dimension } = event;
         const below = neighborBlock(dimension, block, -1);
         if (below === undefined || below.typeId !== PILLAR_ID) {
-          block.setType("minecraft:air"); // 柱体没了：像原版按钮一样弹出
+          block.setType("minecraft:air");
         }
       },
     });
