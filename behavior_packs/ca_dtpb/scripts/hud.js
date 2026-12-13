@@ -48,9 +48,11 @@ const subtitleTokens = new Map();
 function onPlayerJoin(event) {
   mc.system.runTimeout(() => {
     if (persistentTitle === null) return;
-    const player = mc.world.getPlayers(event.playerId);
-    if (player !== undefined) {
-      player.onScreenDisplay.setTitle(persistentTitle, persistentOptions);
+    // world.getPlayer 不存在；getPlayers 收查询选项（不收 id）。
+    // 正解：getEntity(id) 按实体 id 查，再确认是玩家
+    const entity = mc.world.getEntity(event.playerId);
+    if (entity instanceof mc.Player) {
+      entity.onScreenDisplay.setTitle(persistentTitle, persistentOptions);
     }
   }, JOIN_DISPLAY_DELAY_TICKS);
 }
@@ -107,26 +109,26 @@ export function clearTitle() {
  */
 export function showSubtitle(player, subtitle, staySeconds = 5) {
   if (persistentTitle === null) {
-    //player.onScreenDisplay.setSubtitle(subtitle); // setSubtitle不存在
-    player.onScreenDisplay.updateSubtitle(subtitle);
+    player.onScreenDisplay.updateSubtitle(subtitle); // 无已显示的 subtitle 时为无害空操作
     return;
   }
 
   const title = persistentTitle;
 
-  // 重显常驻 title + 消息 subtitle
-  player.onScreenDisplay.setTitle(title, { subtitle: subtitle });
+  // 重显常驻 title + 消息 subtitle（保持常驻时长，title 不会自动消失）
+  player.onScreenDisplay.setTitle(title, { ...persistentOptions, subtitle: subtitle });
 
   // 记录令牌：之后的 showSubtitle / clearTitle 会让本次定时收尾失效
   const token = {};
   subtitleTokens.set(player.id, token);
 
-  // 到点后重显空 subtitle 的常驻 title → 消息消失
+  // 到点后用 updateSubtitle 实时撤掉消息（无需重显 title，更平滑；
+  // 官方语义：更新轻 setTitle 显示过的 subtitle）
   mc.system.runTimeout(() => {
     try {
       if (subtitleTokens.get(player.id) !== token) return; // 已被更新的消息取代
       if (persistentTitle !== title) return; // 常驻 title 已更换 / 清除
-      player.onScreenDisplay.setTitle(title, { ...persistentOptions, subtitle: "" });
+      player.onScreenDisplay.updateSubtitle("");
     } catch {
       // 玩家可能已离线
     }
