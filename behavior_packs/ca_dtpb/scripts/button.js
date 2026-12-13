@@ -18,7 +18,7 @@
  *
  * 柱体的放帽 / 拆帽（世界事件，事件驱动非轮询）：
  * - playerPlaceBlock：玩家放置柱体 → 上格自动补一个按钮帽
- * - playerBreakBlock：玩家破坏柱体 → 帽像原版按钮一样弹出，掉落为物品
+ * - playerBreakBlock：玩家破坏柱体 → 帽直接消失（无掉落物）
  * - 帽的 placement_filter 会在失去柱体支撑时由引擎自动弹出（兜底）
  */
 
@@ -112,14 +112,7 @@ export function setupButton() {
     if (event.brokenBlockPermutation.type.id !== PILLAR_ID) return;
     const above = neighborBlock(event.dimension, event.block, 1);
     if (above !== undefined && above.typeId === CAP_ID) {
-      // 柱子没了：帽像原版按钮一样弹出，掉落为物品（可捡回重新放置）
-      const { x, y, z } = above.location;
-      above.setType("minecraft:air");
-      event.dimension.spawnItem(new mc.ItemStack(CAP_ID, 1), {
-        x: x + 0.5,
-        y: y + 0.3,
-        z: z + 0.5,
-      });
+      above.setType("minecraft:air"); // 柱子没了，帽直接消失（无掉落物）
     }
   });
 }
