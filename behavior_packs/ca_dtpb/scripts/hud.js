@@ -37,8 +37,8 @@ let persistentTitle = null;
 /** 玩家加入监听是否已注册 */
 let joinListenerActive = false;
 
-/** 各玩家最新一条 subtitle 消息的令牌（用于取消过期的定时收尾） */
-const subtitleTokens = new Map();
+/** 最新一条 subtitle 消息的令牌（用于取消过期的定时收尾） */
+let subtitleToken = null;
 
 
 /**
@@ -86,51 +86,49 @@ export function clearTitle() {
     mc.world.afterEvents.playerJoin.unsubscribe(onPlayerJoin);
     joinListenerActive = false;
   }
-  subtitleTokens.clear();
+  subtitleToken = null;
   for (const player of mc.world.getAllPlayers()) {
     player.onScreenDisplay.setTitle("");
   }
 }
 
 /**
- * 显示一条事件副标题（title 下方消息框），带停留时长，与常驻 title 解耦。
+ * 显示一条事件副标题（常驻 title 下方消息框）——全员广播，带停留时长。
  *
- * 实现：把常驻 title 原样“重显”并挂上消息 subtitle（淡入淡出 0，
- * 同文本 title 视觉无缝）；到点后重显一次空 subtitle 的 title，
- * 消息随之消失——引擎对空 subtitle 不渲染消息框（无副标题的 title
- * 本就不显示空盒），title 全程常驻不受影响。
+ * 与 showTitle 同款无 player 用法：hud.showSubtitle("消息", 秒数)。
+ * 实现：重显常驻 title 并挂上消息 subtitle（保持常驻时长）；到点后
+ * updateSubtitle("") 实时撤掉消息（官方语义：更新经 setTitle 显示
+ * 过的 subtitle）——title 全程常驻不受影响。
  *
- * 注意：需先 showTitle 建立常驻 title；否则退化为仅 setSubtitle
- * （没有存活的 title 显示周期时不会上屏）。
+ * 注意：需先 showTitle 建立常驻 title，否则无处挂载、静默跳过。
  *
- * @param {mc.Player} player 目标玩家
  * @param {string | mc.RawMessage} subtitle 消息文本
  * @param {number} [staySeconds=5] 停留时长（秒，支持小数），默认 5
  */
-export function showSubtitle(player, subtitle, staySeconds = 5) {
-  if (persistentTitle === null) {
-    player.onScreenDisplay.updateSubtitle(subtitle); // 无已显示的 subtitle 时为无害空操作
-    return;
-  }
+export function showSubtitle(subtitle, staySeconds = 5) {
+  if (persistentTitle === null) return; // 无常驻 title：无处挂载，静默跳过
 
   const title = persistentTitle;
 
-  // 重显常驻 title + 消息 subtitle（保持常驻时长，title 不会自动消失）
-  player.onScreenDisplay.setTitle(title, { ...persistentOptions, subtitle: subtitle });
+  // 全员：重显常驻 title + 消息 subtitle（保持常驻时长）
+  for (const player of mc.world.getAllPlayers()) {
+    player.onScreenDisplay.setTitle(title, { ...persistentOptions, subtitle: subtitle });
+  }
 
-  // 记录令牌：之后的 showSubtitle / clearTitle 会让本次定时收尾失效
+  // 记录最新消息令牌：之后的 showSubtitle / clearTitle 会让本次收尾失效
   const token = {};
-  subtitleTokens.set(player.id, token);
+  subtitleToken = token;
 
-  // 到点后用 updateSubtitle 实时撤掉消息（无需重显 title，更平滑；
-  // 官方语义：更新轻 setTitle 显示过的 subtitle）
+  // 到点后全员撤掉消息（updateSubtitle 实时更新已显示的 subtitle）
   mc.system.runTimeout(() => {
-    try {
-      if (subtitleTokens.get(player.id) !== token) return; // 已被更新的消息取代
-      if (persistentTitle !== title) return; // 常驻 title 已更换 / 清除
-      player.onScreenDisplay.updateSubtitle("");
-    } catch {
-      // 玩家可能已离线
+    if (subtitleToken !== token) return; // 已被更新的消息取代
+    if (persistentTitle !== title) return; // 常驻 title 已更换 / 清除
+    for (const player of mc.world.getAllPlayers()) {
+      try {
+        player.onScreenDisplay.updateSubtitle("");
+      } catch {
+        // 玩家可能已离线
+      }
     }
   }, Math.max(1, Math.round(staySeconds * TICKS_PER_SECOND)));
 }
