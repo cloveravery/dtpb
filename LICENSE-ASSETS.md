@@ -3,8 +3,6 @@
 本仓库中的**地图、纹理、模型及其他创作性资产**采用
 [Creative Commons 署名—非商业性使用—相同方式共享 4.0 国际（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/) 授权。
 
-简单来说：
-
 - **署名（BY）**：使用时须注明原作者 [CloverAvery](https://cloveravery.com) 并附上本许可链接；
 - **非商业性使用（NC）**：不得将本许可覆盖的内容用于商业目的；
 - **相同方式共享（SA）**：对本内容的修改与再分发须以相同许可条款发布。
@@ -21,8 +19,6 @@
 > **注意**：一切使用均须同时遵守 [Minecraft EULA](https://www.minecraft.net/eula)。EULA 禁止对 Minecraft 衍生作品进行商业性利用（commercial exploitation of Minecraft derivative works is prohibited by the EULA）。
 
 ## 第三方资产溯源记录
-
-以下资产的许可（CC0）本身不要求署名，此记录仅为溯源便利：
 
 | 资产 | 原作 | 作者 | 许可 | 原始链接 |
 | --- | --- | --- | --- | --- |
