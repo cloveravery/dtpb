@@ -10,9 +10,11 @@
 - Windows 端长期 checkout 在 developing（VS Code 左下角可随时确认当前分支）。
 - 测试也发生在 developing——main 不是测试线，是里程碑存档线。
 - 合并（版本发布）由项目所有者拍板，仪式固定：
+  先在 developing 上把全仓库版本字段 +1（两包 manifest 各模块、BP→RP 依赖、
+  两个 world json、package.json）并提交 →
   `git checkout main && git merge --no-ff developing` →
-  三个 manifest 的小版本号 +1（[1,0,0] → [1,1,0]）→
-  `git tag <名称>`（**每次合并必打，名称由项目所有者出**）→ 推送 main 与 tag。
+  `git tag <名称>`（**每次合并必打，名称由项目所有者出**）→ 推送 main 与 tag，
+  切回 developing。（版本先在 developing 升再合并，保证两分支同头）
 - developing → main 单向流动，不反向合并。
 - 提交信息用中文，格式：`类型(范围): 摘要` + 详述（可选）。
 
