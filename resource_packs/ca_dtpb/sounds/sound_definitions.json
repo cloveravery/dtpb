@@ -24,7 +24,7 @@
       "sounds": [
         {
           "name": "sounds/dtpb/thud",
-          "volume": 1.0
+          "volume": 1.5
         }
       ]
     }
