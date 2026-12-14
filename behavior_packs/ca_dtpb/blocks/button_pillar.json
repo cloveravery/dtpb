@@ -23,6 +23,7 @@
         "origin": [-6, 0, -6],
         "size": [12, 16, 12]
       },
+      "minecraft:loot": "loot_tables/ca_dtpb/empty.json",
       "minecraft:light_dampening": 0,
       "minecraft:destructible_by_mining": {
         "seconds_to_destroy": 1.5

@@ -18,7 +18,7 @@
  *
  * 柱体的放帽 / 拆帽（世界事件，事件驱动非轮询）：
  * - playerPlaceBlock：玩家放置柱体 → 上格自动补一个按钮帽
- * - playerBreakBlock：玩家破坏柱体 → 连同上方的帽一起移除
+ * - playerBreakBlock：玩家破坏柱体 → 帽直接消失（无掉落物）
  * - 帽的 placement_filter 会在失去柱体支撑时由引擎自动弹出（兜底）
  */
 
@@ -76,8 +76,10 @@ export function setupButton() {
         // 绿 → 红：切换到 pressed 排列组合（cap 材质换红色贴图）
         block.setPermutation(block.permutation.withState(STATE_PRESSED, true));
 
+        dimension.playSound("random.click", block.center());
+
         const name = player.name;
-        player.sendMessage(`§a[DTPB]§r ${name} 按下了按钮……后果即将到来！`);
+        //player.sendMessage(`§a[DTPB]§r ${name} 按下了按钮……后果即将到来！`);
         console.warn(
           `[DTPB] 按钮被 ${name} 按下 @ ${dimension.id} ` +
             `${block.location.x}, ${block.location.y}, ${block.location.z}`
@@ -90,7 +92,7 @@ export function setupButton() {
         const { block, dimension } = event;
         const below = neighborBlock(dimension, block, -1);
         if (below === undefined || below.typeId !== PILLAR_ID) {
-          block.setType("minecraft:air"); // 柱体没了：像原版按钮一样弹出
+          block.setType("minecraft:air");
         }
       },
     });
@@ -110,7 +112,7 @@ export function setupButton() {
     if (event.brokenBlockPermutation.type.id !== PILLAR_ID) return;
     const above = neighborBlock(event.dimension, event.block, 1);
     if (above !== undefined && above.typeId === CAP_ID) {
-      above.setType("minecraft:air"); // 柱子没了，帽一起走
+      above.setType("minecraft:air"); // 柱子没了，帽直接消失（无掉落物）
     }
   });
 }

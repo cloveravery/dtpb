@@ -3,8 +3,6 @@
 本仓库中的**地图、纹理、模型及其他创作性资产**采用
 [Creative Commons 署名—非商业性使用—相同方式共享 4.0 国际（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/) 授权。
 
-简单来说：
-
 - **署名（BY）**：使用时须注明原作者 [CloverAvery](https://cloveravery.com) 并附上本许可链接；
 - **非商业性使用（NC）**：不得将本许可覆盖的内容用于商业目的；
 - **相同方式共享（SA）**：对本内容的修改与再分发须以相同许可条款发布。
@@ -19,6 +17,15 @@
 **Minecraft 原生资产与商标（native assets / trademarks）**：不在上述任何许可之列，所有权利归 Mojang / Microsoft 所有。
 
 > **注意**：一切使用均须同时遵守 [Minecraft EULA](https://www.minecraft.net/eula)。EULA 禁止对 Minecraft 衍生作品进行商业性利用（commercial exploitation of Minecraft derivative works is prohibited by the EULA）。
+
+## 第三方资产溯源记录
+
+| 资产 | 原作 | 作者 | 许可 | 原始链接 |
+| --- | --- | --- | --- | --- |
+| `resource_packs/ca_dtpb/sounds/dtpb/edown.ogg` | Sub Drop | Qvantor | Creative Commons 0 | https://freesound.org/s/879281/ |
+| `resource_packs/ca_dtpb/sounds/dtpb/thud.ogg` | Body Thud.wav | Kane53126 | Creative Commons 0 | https://freesound.org/s/257928/ |
+
+> 其余未列出的资产均为本仓库自制（程序生成），适用上表的 CC BY-NC-SA 4.0 资产层许可。
 
 ---
 

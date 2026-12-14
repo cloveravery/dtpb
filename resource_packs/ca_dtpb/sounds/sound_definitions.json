@@ -1,21 +1,30 @@
 {
   "format_version": "1.14.0",
   "sound_definitions": {
-    "ca_dtpb.gedeng": {
+    "ca_dtpb.seb": {
       "category": "hostile",
       "sounds": [
         {
-          "name": "sounds/dtpb/gedeng",
+          "name": "sounds/dtpb/seb",
           "volume": 1.0
         }
       ]
     },
-    "ca_dtpb.heartbeat": {
+    "ca_dtpb.edown": {
       "category": "hostile",
       "sounds": [
         {
-          "name": "sounds/dtpb/heartbeat",
+          "name": "sounds/dtpb/edown",
           "volume": 1.0
+        }
+      ]
+    },
+    "ca_dtpb.thud": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/dtpb/thud",
+          "volume": 2.0
         }
       ]
     }

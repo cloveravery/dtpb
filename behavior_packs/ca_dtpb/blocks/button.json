@@ -35,6 +35,7 @@
           }
         ]
       },
+      "minecraft:loot": "loot_tables/ca_dtpb/empty.json",
       "minecraft:light_dampening": 0,
       "minecraft:destructible_by_mining": false,
       "minecraft:destructible_by_explosion": {
